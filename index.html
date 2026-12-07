@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joseph Cristiano Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, modern studio portfolio for recruiters and practising engineers
+   IDEA a contemporary engineering firm's project pages: big type, photo-led project cards, fact chips
+   PICTURE site photography and the interview film for QEW; a live framing plan and utilization chart for steel
+   COLOUR warm white ground, near-black ink, safety orange accent, steel blue support
+   TYPE Archivo (display, heavy) + Inter (text)
+   LAYOUT laptop: floating pill nav, oversized name beside a photo grid, project cards in a mixed-size grid; phone: one column, picture first */
+:root{color-scheme:light dark;--bg:light-dark(#fafaf8,#0d0e10);--card:light-dark(#ffffff,#16181b);--ink:light-dark(#0d0e10,#f2f1ed);--mut:light-dark(#62666d,#a0a4ab);--line:light-dark(#e6e4df,#2a2d32);--soft:light-dark(#f1efea,#1c1f23);--acc:#ff5b14;--accink:light-dark(#c2410c,#ff8a50);--steel:light-dark(#2f6690,#7fb3d9);--r:22px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;line-height:1.04;letter-spacing:-.025em;text-wrap:balance;margin:0}
+h1{font-size:clamp(44px,7.4vw,104px);font-weight:800}
+h2{font-size:clamp(30px,3.6vw,48px);font-weight:700;margin-bottom:18px}
+h3{font-size:22px;font-weight:700;letter-spacing:-.015em;margin-bottom:8px}
+p{margin:0 0 14px;max-width:66ch}
+.band{padding:clamp(36px,5vw,88px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mut{color:var(--mut)}
+.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:var(--mut);max-width:56ch}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
+/* nav */
+.top{position:sticky;top:12px;z-index:20;padding:0 max(3vw,12px)}
+.pill{max-width:1240px;margin:12px auto 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:8px 8px 8px 20px;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.06)}
+.brand{font:800 18px Archivo,sans-serif;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px;letter-spacing:-.02em}
+.brand i{width:12px;height:12px;border-radius:50%;background:var(--acc)}
+.pill nav{display:flex;flex-wrap:wrap;gap:2px}
+.pill nav a{text-decoration:none;font:500 15px Inter,sans-serif;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:999px;color:var(--mut)}
+.pill nav a:hover{color:var(--ink);background:var(--soft)}
+.pill nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.view{display:none}.view.on{display:block}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 15px Inter,sans-serif;text-decoration:none;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:hover{transform:translateY(-1px)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+/* home hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-top:clamp(36px,6vw,84px)}
+.hero h1 span{color:var(--acc)}
+.avail{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:6px 14px;margin-bottom:22px;background:var(--card)}
+.avail i{width:8px;height:8px;border-radius:50%;background:#22a55a}
+.mosaic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:12px;height:clamp(380px,46vw,560px)}
+.mosaic figure{margin:0;border-radius:var(--r);overflow:hidden;position:relative;background:var(--soft)}
+.mosaic figure:first-child{grid-row:span 2}
+.mosaic img{width:100%;height:100%;object-fit:cover}
+.mosaic figcaption{position:absolute;left:12px;bottom:12px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(8px);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:500}
+/* project cards */
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;transition:transform .25s ease,box-shadow .25s ease}
+a.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.09)}
+.card .im{aspect-ratio:16/10;overflow:hidden;background:var(--soft)}
+.card .im img{width:100%;height:100%;object-fit:cover}
+.card .bd{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.c3{grid-column:span 3}.c2{grid-column:span 2}.c4{grid-column:span 4}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:13px;font-weight:500;padding:4px 11px;border-radius:999px;background:var(--soft);color:var(--ink)}
+.more{margin-top:auto;padding-top:10px;font-weight:600;font-size:15px;color:var(--accink)}
+.portfolio-text{margin:6px 0 24px}
+.portfolio-text p{color:var(--ink);margin:0 0 12px;font-size:15.5px}
+/* section header for entries */
+.ehead{padding-top:clamp(36px,5vw,72px)}
+.crumb{font-size:14px;color:var(--mut);margin-bottom:16px}
+.crumb a{color:var(--mut)}
+.ehead h1{font-size:clamp(40px,5.6vw,76px);max-width:16ch}
+.cover{margin-top:clamp(24px,3vw,40px);border-radius:var(--r);overflow:hidden;height:clamp(260px,42vw,520px);background:var(--soft)}
+.cover img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:16px}
+.meta div{background:var(--card);padding:14px 18px;font-size:15px;font-weight:500}
+.meta b{display:block;font-size:13px;font-weight:500;color:var(--mut)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.split.wide{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,2.4vw,30px)}
+.soft{background:var(--soft)}
+.list{margin:0;padding:0;list-style:none}
+.list li{padding:12px 0 12px 26px;border-top:1px solid var(--line);position:relative}
+.list li:first-child{border-top:0}
+.list li::before{content:"";position:absolute;left:4px;top:21px;width:8px;height:8px;border-radius:50%;background:var(--acc)}
+/* gallery */
+.galbar{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.arrows{display:flex;gap:8px}
+.round{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.round:hover{background:var(--ink);color:var(--bg)}
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.gal figure{flex:0 0 clamp(230px,26vw,300px);margin:0;scroll-snap-align:start}
+.gal img{width:100%;aspect-ratio:3/4.3;object-fit:cover;border-radius:18px}
+.gal figcaption{font-size:14px;color:var(--mut);margin-top:8px}
+/* interview */
+.film{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.phone{border-radius:34px;padding:10px;background:#0d0e10;box-shadow:0 24px 60px rgba(0,0,0,.18)}
+.phone video{width:100%;aspect-ratio:1144/2222;border-radius:26px;background:#000;object-fit:cover}
+.quote{font:700 clamp(24px,2.6vw,34px)/1.2 Archivo,sans-serif;letter-spacing:-.02em;margin:0 0 18px;max-width:24ch}
+.quote::before{content:"\201C";color:var(--acc)}
+.quote::after{content:"\201D";color:var(--acc)}
+details{border-top:1px solid var(--line);padding-top:12px;margin-top:18px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details p{font-size:15px;color:var(--mut)}
+/* flow */
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1.1fr) 40px minmax(0,1fr);align-items:stretch;gap:10px;margin:22px 0 14px}
+.node{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.node h3{font-size:20px;margin:0 0 4px}
+.node p{font-size:14px;margin:0;color:var(--mut)}
+.node.me{background:var(--acc);border-color:var(--acc);color:#140700}
+.node.me p{color:#3a1503}
+.arr{display:grid;place-items:center;font-size:24px;color:var(--mut)}
+.flowlbl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.flowlbl div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px}
+.flowlbl b{display:block;margin-bottom:2px}
+/* steel */
+.fig{position:relative;aspect-ratio:30/26;min-height:300px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);overflow:hidden}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:10px;color:var(--mut)}
+.legend i{display:inline-block;width:20px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.ghead{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);padding:0 10px 6px}
+.urow{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 3em;gap:12px;align-items:center;padding:7px 10px;cursor:pointer;border-radius:12px;border:1px solid transparent}
+.urow:hover{background:var(--soft)}
+.urow.sel{background:var(--card);border-color:var(--line);box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.urow .lb{font-size:14px;line-height:1.25;font-weight:500}
+.urow .lb small{display:block;color:var(--mut);font-size:13px;font-weight:400}
+.mine{display:inline-block;font-size:11px;font-weight:600;color:var(--accink);border:1px solid currentColor;border-radius:999px;padding:0 6px;margin-left:6px;vertical-align:1px}
+.track{position:relative;height:12px;border-radius:999px;background:var(--soft)}
+.track::after{content:"";position:absolute;right:0;top:-4px;bottom:-4px;width:2px;background:var(--mut)}
+.track i{position:absolute;inset:0 auto 0 0;border-radius:999px;background:var(--steel)}
+.urow.m .track i{background:var(--acc)}
+.urow .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.figs figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column}
+.figs .pic{background:#fff;border-radius:12px;padding:8px;flex:1;display:grid;place-items:center}
+.figs figcaption{font-size:14px;color:var(--mut);padding:12px 4px 2px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;font-size:13px;color:var(--mut)}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* resume */
+.cv{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.side{position:sticky;top:96px;display:grid;gap:14px}
+.side h3{font-size:17px;margin-bottom:6px}
+.side p,.side li{font-size:15px;margin:0}
+.side .chips{margin-top:0}
+.job{padding:22px 0;border-top:1px solid var(--line)}
+.job:first-of-type{border-top:0;padding-top:0}
+.job header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;align-items:baseline}
+.job h3{margin:0;font-size:21px}
+.when{color:var(--mut);font-size:14px;white-space:nowrap}
+.org{color:var(--accink);margin:4px 0 10px;font-size:15px;font-weight:500}
+.job ul{margin:0;padding-left:18px}
+.job li{margin-bottom:6px;max-width:78ch}
+/* footer */
+.cta{background:var(--ink);color:var(--bg);border-radius:28px;padding:clamp(28px,4vw,56px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.cta h2{margin:0 0 8px}
+.cta .btn{background:var(--acc);border-color:var(--acc);color:#140700}
+.cta .btn.ghost{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 35%,transparent)}
+footer{padding:28px max(5vw,16px) 40px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;font-size:14px;color:var(--mut)}
+footer p{margin:0;max-width:60ch}
+@media(max-width:900px){.hero,.split,.split.wide,.film,.cv{grid-template-columns:minmax(0,1fr)}.c2,.c3,.c4{grid-column:span 6}.flow{grid-template-columns:minmax(0,1fr)}.arr{transform:rotate(90deg);height:28px}.flowlbl{grid-template-columns:repeat(2,minmax(0,1fr))}.side{position:static}.phone{max-width:320px}.cta{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.pill{border-radius:24px;padding:8px}.brand{padding-left:8px}.pill nav a{padding:0 10px;font-size:14px}.mosaic{height:420px}.figs,.flowlbl{grid-template-columns:minmax(0,1fr)}.urow{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 2.8em;gap:8px}table{font-size:13px}th,td{padding:8px 6px}}
+@media(prefers-reduced-motion:reduce){.card,.btn{transition:none}a.card:hover,.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="top"><div class="pill">
+  <a class="brand" href="#home"><i></i>Joseph Cristiano</a>
+  <nav aria-label="Portfolio sections"><a href="#home">Home</a><a href="#qew">QEW expansion</a><a href="#steel">Steel building</a><a href="#resume">Résumé</a></nav>
+</div></div>
+
+<main>
+<!-- ================= HOME ================= -->
+<div class="view" id="v-home">
+  <section class="band" style="padding-bottom:0"><div class="wrap hero">
+    <div>
+      <div class="avail"><i></i>Civil Engineering, University of Toronto</div>
+      <h1>Designing structures that get <span>built.</span></h1>
+      <p class="lead" style="margin-top:22px">I'm Joseph Cristiano, a third-year civil engineering student with three summer internships on Ontario Ministry of Transportation (MTO) and City of Toronto bridge and highway construction projects, working toward a career in bridge and transportation structures.</p>
+      <div class="btns"><a class="btn" href="#work">View my work</a><a class="btn ghost" href="https://www.linkedin.com/in/joseph-cristiano">LinkedIn</a><a class="btn ghost" href="#resume">Résumé</a></div>
+    </div>
+    <div class="mosaic">
+      <figure><img src="./qew-bridge-excavation.jpg" alt="Excavator working beneath a QEW overpass while traffic passes overhead"><figcaption>QEW, Burlington</figcaption></figure>
+      <figure><img src="data:image/webp;base64,UklGRqx2AABXRUJQVlA4WAoAAAAgAAAAlAIAxQIASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggvnQAAPCyAp0BKpUCxgI+bTSWSKQisawjcXpKMA2JZ25lsEaaiKAOZeVd2bRNsM3As2zaC3/9nO3WjjNiA+NaytvPbXZiP/57NNzo4d/vX58Pl/+H38/nXXTYW/evBL+udtnuL4DV3HwVfD/8Xz3v2vSL+A2A/2jpk//Tz8/tn/j4Lyb8rbeaXx8wFQx8rY4ARTVXzP7sRhvcWlrzQFQx1aoqRXFxEcFnKk3ocNxxvq0lMcsvMGj5Ot3cFodPDTd2O71c8AYPiQp50kOSb+reQBY/nzw1XIxJANgVZcCAmbBS9bnVFsBylN6I6sPnkET0yORublINX+xnI7XofNuTwsDwcXRotHkdRZiNLgx86lq1HjMADaxP8FEg/hxmGcONxHKERKPJ7czGwHuX93KnRMsYe85ENCGYjDBMC1Ff7RPtAfyiozqW8Co5MLP/b9EVHyyNO80s1vRdu6u19N2Ip+SaXaDWaUyyWyG042VBiAsdBVn22wzly4mMWrMC6nss9gLmCXnCYQpOsXcN7SQlJndZ1BMMUmzCuDa57wkPNjze4r3q2YQ2fyy/4gQFN0fLmN5k1Jca87vgjN/9QC8E32KXnk2cvBzaHLvpsfXS7r05u9T3zWKt4OXbEm6QWzLz1ug3nGGLF5XDrfjuJDFJ/MOrzfqKF277tFlQfIynaWOl8j/sSbK28wO/72w24txRmcmbjwzJaeRjaZSkv1OAgjq/xG1PlNLOLArSlhppXKkl6180Cs+YpQ0SWHgKdRCVuwFUeMjmyPxJ2zh9qQ+yu8HVWubcbb/2OVFqp1jM3qW99tklrPxSsNdbOblyfZEJyj4WHbyjyw4CcVimDNhzrk4veKq4tUUb0b/Wd37/rSzr2Jb84PIrkT0WETkkYHrDz2IorqyWznnTt8erDPTpIPvWPuMtNcgdSwBrNI8Il68OSLVforkMHyJIx6M2KSqGqgAoVWSdXxqr7AJPT9U84g+lf7Yq6f5q4h1ictywv0wN/reKGocnhiMB0VqhEooWmbm3bGUJNti7eOI3eN2K2SuHHpJ+k8DeUg3lXWmKbl0IXLCPQvsf5zSn2OHlPxRyG0imoAs7gA7VcZocGoWc0g+LyLuxzEay+IJP++8mhRnhBB2VZj5sT5qvH7W4s9ap99m/wjKbh2xKuqNgrIk1e10ZttoB6iojxngpArsZMSPbKsVz5zMnvmnlAIoC0+tN/0hcEqpQd+Vk2Fis4qCmHacx2nRqyLZo0h9rRZk7CRZsWJLc7WobAQqdo2Q1vEvjieRh/kQJp5AsmlWqUNGTY3tw0UrBGQ2KmnQ+DcuZ0Wy+jwtPFcQq25imfwILkxJLsGaeMPDFlQWfbkuiJbH/GeJWgYK6iHvQeFa0oOQWysqRa+ypgy6SgNVeqwjYjWXSNtOaDMNN/+6CFTo+DNT3s128f4y63uIalX5L7ucroBupRg8KCbodyP2StB22z43tsmKSichYxp/AGDnXWwmmGWyzjn2zyFNWcU7BFtaDvoJaf+dyhgNC6Ea29A5+kVW743oXYD06J1Tj1bpMTA+8CR9mzDwJXoBKddewjFgk9//IPfqK3rHUvYRr20APt650eX3zrQWR/tkeZ2bzR3tltjCioPGobKyNHoHN8NE1rxprPuJ7nq0z6IdWnTmhwcYtGGNemOSCkezwMm+hvp2M5j18Nxm6W79uiLR8oeRhEJLmCKVfr9XyWDQdza8/XPcSFXARsQkzR8br5B0istGSi7bhPGh+hnMSqOWwaTl7kkLpGMPCR8cyOqXRdo9vNamHGFVmCdjbRElDd9b//1mWBgpJC+6hm+wMDu1Y10VcWdNPlJ0H2pv+1ni75aMyZ/mdPXCLBj72bHRYtXwsOMUlJ7h4KMK3XmqlGgcsmI54zYXk1rf+NT+cDnxI00BYLTdE6mANg7gnyPC3EUqjeeeeTSG9VKE1Vy6H10UhIJFrA30Dq1pT3BNPQda1SjhZ0ZN/2WoqcksPG7F/yb+x0We77G1Wavtf7g50N1Vc2Q5h8Dxc6QA04cAyFxljLq382lJaCiQL2wyudNXbOxaQLwldTIOrXmQIyLKg7ujUW+uv7Phu48PbGDvsaKi+jMBYyqWQMFVSzz4vYDQPCJyZ2zUJtPftu841ZbQWgvGbO+zbOOkKRfXzYVGAtVVaCFN2fuzJH5R0FG3D7qAJj436b5YUReRoPJ4LC3FEhMRM0UQ+RgOwQQ65c85neIvCZtzs6lClkKw7w/hOn1DP+4FOqXpSwH5SqRNbneMvNlupNbQm+BLbzENaqIg5n1ZAXeh6YOfcSqBAc7VIgaXOqAfq8MvK9PNpgm+k8WBuEkcbr17w8Mbk2XDNZuZwWo+N9JFx4wlu2E+vKzcFFfIdNMXkXx6XrZZbSy+n5zfebU7IdY+RZ5/WEuPEkWW70zyX8BRwiiwmaJ7a2s7+mRC9UI8uysdZsyc8WIwDzwxp6+BbLK15HaErmAGeAg37b45v1vE1KTt4b434ehmu/soZjTj/42nDN2F/Y5qesrBTg4zlVv+IcHzyyTN8dqXD5nPFMcuTqcGzWvCemzl/JmT4TUIJHj2BS3Gm9VYLWoyhaMBSf1HJpIA5+6Svg5v40TJT3vrzTnFQwLomZRNeNotZSDzG5hP/mZIMsVPjDDVqB4p/uB8fOgiCpDvkNkBXvfdL4CauqXrQuzxD7cpdvHNdipyTSPAbLbP0RxKCOtoTeVQ2eISI1ombudbbuHTgb4CPDQQ0mZ43LwO/LNrvtso0UC6ExDuXJ6iCGQj33XzUfOJyBlLS17S32hlSScYtUI+Vzgs4J5/j2gjeG+CGQMh7W6zA7JOYi+yAFpq8pQJXhUa+Dg0lWrmEpGuTGsLN6qXtQr8OxXmNPrGrqoM57hHdDA6931VEcvxge5Wo71ODbBxQLwi8O+uV2O5dVDSdMxThwexujIc99nsDEfYOnFVMBWON9F38oqu/s+fKkFQaX5ZqzL81IHMvM0ANk0kbOzdp/yDtTXL8CqZO5ld8xvPNyRCSsGqoMtMXuRuQJEd/FUuAc+HLGIHNBsQt/f00sSDuY4lccA+Fn3epyaQYLiDedb8d+8TMygcqK9yyx9Y0IKJlXFPmr0W7fxxK/5UPCz/p2ORsbboP2xOi9ocUjc8hESaUi3v/9qXtD9rv2xBQnAheCiccGHeGc8Tw+k8727IkY2CRH//wv+/xhnH0EcNiKqkSml4F09QFnDFthq7Gtn4HrwHxkeRMomIookfO9PTdLx4EPjBqABcTCJH2DsF2gGC07JvDHuMjuF4jNIQyperXirWoBFbsl+3Ob753/+l9+c+6/ZUGNG0rAToIt1UU1Lhzs8z0ywYkMwEzqXsEimB7FEA8E/v2P1D1xJnQ5a7e7ub+AfZTJfePY5glH3qGf4xxYFxSKSdljIE4zskkG72MS5D/2xev5E5vXzms2m20y6P79MdaPbVqQL/c2os1dM/LJ+6eMeVwAJabCu3GvgRZfD1Dcq8+WzMA1m+51bUoxgHSRpIjIqSZSfdlGFC18REfZ2/K7ta6I/y+Nhu9K0MoG5U4zsB8xcm1hs4ejanx5VxXMX7Tkc6TLGLGLT2QZnm//7CbS27ukGBRDgGAlMB5HfNSgwvTOYeWDV46TzqMPfSxPu2Tl4PhrIWhW+HNmydvZOnRR4htvbgchkY7sI0GrADa0fZHyj2oha2tMUqjgemYgYZ8c7GhEMWt6nBKeGoJVfkbLoFVOHAWu5itfFzQ2qn2RVr12NMvhRGNvI2H+kZ0JAxAT4qU1VXo22Nr/jtB+bmzSsQWrSZ0E8f+0eJUa3Z5CAkL8XrDN8TjB4qf5jE17wzxFTEOVJoWKVQF5qekqwzDEkvNH8QXqAxHtoo90H2wavUvylcYo8oKWp/HDBOOeu/CyZQ+nxQuoI9Kx0w491dkXHBeUByxhykAIdB1uLNYyHOfi8MB1WDPHAj5SkksY0RbgKU3NBmomS3cjT6yn/fyHf49jp/kBz+bednSrkF40EIM9r5+EChLHhVDUg8nOwabaHc1/ZTv7gcAcbM7HT34YDtBEbhliQlGT6DG4G0NAIoXOcYfdLLWy/q9f/OElBPU29uFKF5zByEW4Ly3h+yqyJQsDpiY/sCZQ2f458SP8A799u52YgZj/m1maKAMrTO/bDmujOY/NyZzMCuXpsdBbnIcWlEgmDksrDdXOOwvAxjy1yOO+c7C15LRrj9Q5k/WSWh6IBIbEiGOmwOz96aiaBWejx90J+ljnya1t88hyMDRxaX1VGF6ODPqun2nN4BvsTJITSBIubK3LhoZXd9NLX4j7SKuMtRQEkVoLgJuUzJUAuaMr1xESFZKT4TtqeRI+U6vCg+eglCrXCPAnqrCPdPpxkeIbe0L1vd4fzoeOxe4Bug0TnAK/zxTB1Pw/E5pHd5+l3jhfj0DqSbm8TAZsy1mpIctRERAcNLaLr1Tf6knmquoUAoMEhF8k3NXfuwX+a9t+5cR4TWoDa2riB39DL1uQdjDu5YwF+pMGfhlC8MgszMABgb6GP9ykKhGt+W8SVQ7sOlOPTz52QwPbnNhJr1pNU1jcvOCfmjsakpipt7o2SoTwO8+VY8E358x2YlDCAQUJzyXs2ynqaOkRvwXGU97et6R/pGB7ifiDxn0CWNmUeTi1Dd7NpCT3nQ8nysObuxxK6dYiGuDxUT7SHVBbk9kwFWOmFGwuvDkFSaZ+I9JgfV4I0IID2FgW1zNkqk+ylBdT0lSYBN7tnyoSADmK6jamYFVt0C4pg1bM0QARqmTlluvr7ZVRsQ19z8nrOptk6AUoSf0jr28JDp4LnwiTmZll7PQ+ESkYW11oMNg3+kwmDfuKKW7fc0PvAk7dVqc+BLJIrxXqs2LH+4OSKe55HsLpnwyckMw5qc4fGmryYexNRyJILcNbLm/EvRBkC84VazIETSRMn2XOKVEtBUevnw5TUiAf8RFF4vEQPHJBL0RNII3eBTS7NrlQvjKr+SjspNMX0FMjAsdOEBLuW9SAOq1RCdHfzDkAYz9JAcQr876nNnCJ6hHJKHJff1WqTnCnux2dd5CUR3vXFqlpPyeQxHE4BAL2yxvvYrromcNMf7Qb5GwFKWE9SRGgjA3U1k7ZwxLT8ZmFN508vaJuQcb0k8qeDHoyyUafD2MFgK1gQVrIltHS2K/XPMi5H6wjxbJiHEM1attGgGNGWX377iAvNAQeM2EKnNVj+ZbZkID/VTi+GBpLHLH4RpyNSnaLcoX3c1Xn9a6DCLLwb/qLTwqoewY5M8aBEhT3lALh53XiuAipEpuhmhilhlIjcMAQ+7O3pUj6f5xFbZbClVFDgIOAE1CQ3LmnBMq8PVFimw3Vck7PzzFaYgqJrOsGhVoq0ctyPvbTvLBFhyz7jAz+h6TpNPCTfVjdORCd7oNaBxweIXiOUdiTwFh6wqnE/Pd/5z5dM0BxSU9IhB/wVvIFGD3E4+uyKQM37rEBLMNCPVL7+GbSZ7AOINhR/KBWDtgxMrWd+XiiMvBpYnDT8ekOgJEkfTFwuotVjAkOgTsHacsapiH33s0jOQa1zLMaknqhZHOWG/EZ4p6lGdlIEW2lyryBRf8wH5rF4W3zcZyCsETIVWitiJO1hhh6c5URMZSt8um6nD+GH0YqHcTmjMSDOvic6OF99LUGgXj8xebfXGejf7Y1quzYvqXPHWoCIWSpxm4MYF/qjUz2IWHMfUzOmWjF8hY8sf+M3dCcpazKeNmUa90o9MS947E31g8YO8bNVqMqF1qp33eigLg7+IRKKneogi0XbbbLj3mX/bvEhhqCUDHhiw6JHuSMfLHXzTXv1/z3r//IZrK/WC5AAoZlvwRcUMhdrTbgqNNBmCjr6rxkhUfpUW09NjUCiQNy2oEkh34ogIPW/ectbfW8/bLAfE+kmTSXVIBhasU0zbfE61AEiVyT/6iubTaGoQ3Khg+E/4kfJn/aDxBtp/YiN6y6ek+KBaYXrwUAVmS6LIbnLSi3D4l8+GI6PHOdxUATCv9DnsbM/h3L0PXX4lSvry/+CbhRCCETFiyAasvqMX8cmP0WD+AQ8OcuhIB6bXnDyq8Pcba//1hn587pdbyG0lzB35K7rlXiG6aw/pxx4g0djxLP7Ys+84O9Exp+7u9gw1xfii6gixsUVaAxf0EYsWZDZxcUD8dxeJZjLMiV4dCJb3WRNtigP2bkggvCosOYSVWbf4F9J926xlm2nrUolB249AOUYv0tFA72RxOG3S2gv7HonZLtduSvmiOWMNG5uXzypImTeTfhYp0Lo5R/cIblaFvaWaDSoKStSRHq4jQOEQ0vszT9mQP2V3cP3snID/gZxbfbKRk0n//3DOve1xgQMRmtrk5k5HFM3n5U6KsvVmSGISyHosbRyZIJlsdwHXOCx4GlwPSt513Jx9aaVd7gGnATOGHGNFI9MXNTYq01i6iVjltY5TyWPMNo/Jq1JaMIhpflRLm7fFxBsM6QIIRJi3a5gzuUZApqwOchfiP4LYAaJ1SlcBUO9710rMGNFbCDGIrIRcibCSYDmwBIzQ+ev6B42+Y2iznTZXQk5d7znYyDcYZ8gkaabrW/jqc5fyTCplpBWswKRSD3JvK5vPTqqfI8HrJjL33yheS7jzZ3IaCPUi95ob8F/BNtyNEZfBbYepAJuzGjVS5pPTBsb7PXWCf7AFD+VsGs0LH4dIc9MRG3t7CdsEZ7A0kMC3qm/bu5DNTBlmo5m+aUWywnMTcvQ1K0vwXN8Koh3QQ9U3lymZ+fMIS/mY92VwgmYSo1xekA19W37MFXXoqnsnk02ykrT9K50scLfNoVcCIrJmgTXvYxINF6M+nXLVP5FQc2MrUF3Ev/IFnscFwiCTraBbGPSi1Nx7SVsxC4EF/cll7Wu4hemONQGxsiOxVBzho789gQ87cEJmuQN0BG6860hI1LPhCyTRI9NDmj502Vt2LDtiYIQtHWz3rNueax7PNkpBfP+71uQhxml9ELeM4qKn2XasnbmW0QSQDaf2qq0IjnKS+jSIn4VpREE3F9uVq4Qm3dUUfuBaj5r3XHTcTuXWZpY5D6v1tu/5v1qK7+nX4b7P3g2J/Flxk1+7r0Cm/6R7fsUvv67Q/yvue1Ti+r6aHgA+I81kteqe+lIknF0AKSHT297XOT3ojhPBzDeZZ7lVUNESFFwtYld9brBlRY9CmCkRKRb6sr1/Y/JvEA33lPADi7xy/0ucnnFHOzR4qnvkFaqjhHL/k/Ciax9TQLPCRlxc43wa2pRYU7mu02ZT+whlaUJLwirki9OlYMWw4d1eI25wjpY9LENhyi25gErTCF62hdAuVDT2gZhzCYnHEmyKJ4cNSU3zxBxtha/LypTnmkZeabHPszeGhfsGO+rv3p/pnbe3gOAAA/sREUP4r4wMXQ4bY/zXSk9yb2wknzQeT0XKaRzbNko2E/8DJP/AWwA0vzrmk2PPNgADB9JyItmLPHIRO70LJNQCvGw5ekho8dTVsYxDV8L1uI6aGR2a0taIXtvldxwnDvmbtBBaBPS17S1ckfAhgkyQQG/K2O+fsN4nFK8qTiyOqhrImQCQCvihzRqpgw8/V+wM4gsaOpzvLAEl208eRYlT7CZ4CAPon7PoAVGKx5Yi4yPCldFKdEpIaKIf9v//0WWNYiKggE9t7PF+AhBSRyZXsPtLyj4ho5tdoNGH3ApsHZEIYVa6mzw43szVYgHdN1ntQzPiOMvrvbyX4LcGnjE5zMm20yLuwnAgXmitgOFzMbRFv10r7tM/VW8EFxx0Dj3Az8ciIzDv2mdtc2MLViUUHnL/T0UD4x+PJnv2IpLGeD7q8+noiSHCRJzQk1OFx0Lje4cyuOHFjr37R2KR6EGqST+seHTzguRS+85jlAvAjRucylBo1b4KNMYNImfGtZeale4CA2K5IuvoKNNigqWZ3za3mi/PEHGaLhnEok+60CUNgaqaOzR/tcHHznJEiHRJWY1E+scV06gmh9J4Hg4mNrXirztSOCjOfRn2p/IpNuCS7MFFH68v9x7lWllEa4zqk7hdmleWbB03KnouAz7jPHBlt3W1Le+zIvZpHFYdLNupqNNBbquJhzF/Qv+Rj29dBgMREz71jSrAvhJzMcr9aU/2r6AtzAMxHMyj/yxssoALCgD7fxwAzxGrU+Y2oYOXcHnZsm9Zu+h5QzlBIg+6IISrfqtSfaZSALT1iEvO66dTbOnMjeOzvtVDMleNptVkKIRyn6fsmSFg5Gk9sUX5O920YdirnNeb/QIRnW9OobMAGXkVKqH9AqyOUvzJEaDYQkE356yDUdRRsF3va5q4VMkI5DoL/M/rxjJEGojTvxP3rx+MrpUF3vurRduKBbArwdUlRFcibDYIEClzuyjn4vtm8NJq3DcGG0UZQCWIFYW5BIogC8INQYn42uxiZ4IcXHEysRUG9kcYcwKFRjE4WApWhRnsTD9C8/AqxU9LRfo773XdW2YwVd7H/d3k//FpdeTg5mI1InQ0ox5M42YMyLKsHs/mjs6Aq30CQbD6jeHIThGdgex9qTCzHLiE58Erkf8eegHXKV/ziWOjcE50EHMi7NsDgLLzekjhDrotuBV5Fl7yeGFIcGLANGiTWDx+iJdBx+8vNVAvSBumFE1gAVsIpbTy5G01Cvt8DU951vTRgJXxZyD3H7bD1/BP/rB3SKzvf1gYChFvjsXWlb2JH6EQrqbZlyuzvNmS+J+glvI/5CqMVOflq8Eeq6P8647cbdfuclzlAe5rOrld2jyuqNvRA9lyTtMnRS7PxKVW7GSGsFo1lF9KucaY6rOt8Zl9WvOTh/qhndAAVEiB0FQ+yBV6ZVpRkyAxgH6tQKzjk+4W6kNSXfDjUa1XJsLYyV64H1Gv1InTAC248l+B5DBRKHDqjwAw1sJgn5MvVAESq2fSJT0MVf3b80WWu0Lwwx9UUTi6YzoY1GIGA5LpAYUa8/8cXhDFnavGN+aYNjMq8eyTeQDekl3AEMDvyBxJfE+xI+7CyOsdus2NfUVfc1X9KY9Ao1TOy/AZJ9Czr5mXEKOb6kXS7NP6AYB1+lDyix8OfHvpw9quYXXimGiLyux5PXqoyguTJVhVkCcWsQOBJT3x3hIhft5Ffj0C1jM8n7UULtGdb6LuBXJaN3TBQu32NPnZknH3xNITxKAIEEsh1GnOzSuL9CIwTMm7JbTVlUQuM0NyKcFV2/L5MuNlGszyia8GjefpkkbpBlw+PQRlg6KyA3LzfuDcmlDrCWI7RAE8jFKWb+06q+pRKMON+xMIrluy2GW5q20KhccqP36Gm7rm7/2HSDsN+ed1HQXHzzeHbSg2TmeqFpkZ4g2T2Fm3Ckb5MWh0PKdTIMi3fFMcpfxOpjYvWKjyy5oBroJDEKQM8dxGVP0jBY2LlaQR9uZlAaUu2E5Cj/OuJyyxCiq11ak6QhWmbywSxGY0Df1vBWaaIKnjYmeeREFouiavbaSPoFNo5msDHOKKc5l5HH+ZvVd52I5/CHJ4m+1zwQrh0nJr23SyFZNQpREvZxfDIpo8hkr69a6/cOpWJWh3Qa96pfQxPiRTB32pmSHo8dX2W7EBpb7ckI5049P/JL9EHURtm6Mi4KmYrKJRhoXp5iFyyTwmp1/TIvwOJmr30p7pMlJUnECoKp+mKSVDcyUQeQ3b2dgJxSn7lscokSq4y8AcUUJwGp6GxonkxV4xPLe/fplX4xK+SmmFwG2rawtitiGsm6SBkMtbfzmfT7KNz2AUI/XKqSJeOAtF9HrD/s8FZpFptilrFydCZc/dgmiHN/DiNa0fjb3K8MLh+9q0pOLe7xKnRt4jfN/zasy0gUr37IhgU3eqGxqIuDxkykV4PR6VJkhvyY1/pkhTpk3YAw8ci/3uPeJAGYCKSN55Xjcm7y8oHIMJBHTqqGrus+Ozlbi0OeX0giILAN/3dggYgXRmOGiXQb9/zjZfPSy4//CBLWr9dHHGYqSBcOoMt1S7rgG+u9RJj2dK7ETPOWiWu3YyBaMHVTPwtm9cmJCKJcPDvZwt5QOWkDIXpD5iYnhovJwzph7AZc6ZGpM5h2Q1B5Ju7+7a0NFgTKn5cW6xvx+LHDWM3/vTLncpmiKkvQj/L7c4m870BTQ1Tk1Z+8E3ysy4vb9MxQ8zAzz3slx70mwYAggsiefRfxLUjTXTxupek6qgoz3FjQpT9Bm8U84/xG4vzybrrIhQ0HxIwIEuOkWoLse/0f/i29lHP3YLeahM9aUqaZ5xpfBB9ZjUjKiC63fOoVn3FIyCxUwWiT4GDI+UDYADxi3VFAgFKD59iFlF96G0OBxOx/nOrg3SDjkmXCBnjoC4Yy01nfKMHhPl9Nn15NnlBiksxJVo7ZqeMOExSXyxfrFls5cwi3HJNkc+p2johUztM+UPnxKhbxuSJXW8C1bvgbRS10Gu2r1t6Uv0bkiM8vDvZ/ait9efRrIXZbCymYFY3SIaG8DDTxKnaq0EVvwqCnGcYrCmt4xbjJWLeV3FqpAWka4cw4dP6VaMrtvzoRAwwQsrbFByZyUvtMr4z2OqR3Nat7kgGOpYxLr55ZiJ5uleTauQxY8ZHoFp9KM2I6Ohrx3bNGLqsk53DhJ9mwZjJKU/iOQJaTqun1Oo25Pe4uK7n60Z9f36vLKMhh0BGWDyUZgdI/3OJql0BCqUm94cvrxiuxOHlqQ15q3TC1lvB6ACX6xvBbRTh6G6GKuHlMjO6z3q2GLsCD/pNtd0TGHLAZEYa2AkKT0daSFLr0k1wSqOBmt1aAw3ijtj2KYgmK8kioOta2p4H9RGZiZuHdc3NTOazUGMau69YvPcgx7tTExzVyxgsCs6j0ftQsyzfXNrxc/1mssD2MbV1JbDbq+wDwSk0WCgNZwvI0hCrNHH2h+9rB5dUUDXvSl61UtqfIpwS6JLOQiN39EAMERpOVJOCP++PiJ9ApSzY3JpB2KM/wMxzIpp/8eauyP9AWVDJAeWUA/T4psva1Pnlz61k6juTZlezM929SUoh8dFAuSA/c2WHSZlvnNv5FH64d/enBahdKPzD6yVmbWXvq0vDfTPCjvzArqlKFaLDg679v0g79XxUSFR7rtq96Rtlnwtdr6BraEqFOj6bVvHiAiTQ03xaQ2AnilsgezwQ2gGtAZbBiEDOyMIM/bflNCt0IgFIEiyWXhyuXsxPxhVMK+L4fi3uuLn7yBwAOG8Ru4sBAjJUUdTKtcTuiNpxPjU1brEWF6gC3VDCkggTG/ZQ3mbKd3HmyYPfisYlndHE2JJKhDE84JRSHqYbW2AHxlEwJi+Aboy3Q3ViYcuxjOG1gtqVPcJjrpQWbCcaMHn2eKHCwGrLyBtILd7DnIMB0qVeRlERzpBunzWI+pTE2WhS8gHJUzuhXgpZHg5Cggp71TyCkkVgcWVxXUbqxUvV/UK3I6/sSx2zpBxszsdOHUqbplJaoYKLMJH5S5eCtZwPK9a5AHhUqb0k00wYVyNzWsF5OzBeg8uz4zsw/rfGdrHkOj7UoMdqVzFcYaCa/PEAAtjFuMe+saNsERLavNDv2iE6WJmFsAA0ssIOKV8gK+51a6YkrBdZirrReX3YJ4FVzps2zmpy0I5Kl6OzHqEmE9uTABjXBbuTONU0H9QFVaVpFkR/5wXnOhJYqCN+vmAXfP3qoc/JBIy4YwoWx1U6VY8G+STu4oMEhUUGSp4YSeql5UNWki+REmyD0g29xX1ssH+W48isBa5a49XYCpFngR8P1yGbRMB0mEqZmO9EUkLVbjEcnCnP+D8AHh9Q84opAvr28C6CKThZ4JecUg6rRzbnF9ACJvhfWQPKY+nUPhFNOWYGyy2pOPkbTW6S1PAQ5dmtXiTEogqgVsL4dPCN2uhSN2j2RiFJosDEeS5lDDOEBKIjYbJ7zbfVL6SpHTZJO2weLkI0fbPgDGJa+I82JK3ScvEjTinkwhzDZ/GJj65w7xh4z890cl4Nv1M0JJnt7p+i8HpLCZ1jeiazrVJcuXgYZi2YHogLQKuATYF/TewrFK9OZP11Aw6PHYACv0SX0mikMFTh+9RUEJjkXmPFdi4NWGAt6H6vszqmUBnOVfdZsPSqr56StvwG9IBPAMxbPeNPtiKlQibLxEhJPBybmC26TDg4f2wtXb2LFmLTnEv5mUSh+3jB3anVunapnQYV3y+SSH1HTT0jPO2tVcI7jGDABdC0CldHSG6RxhvHTuKuA6lsQ5JGuUqZfIfUDulxBgGyYWKViDJrdYvKHojvs+qai3kLbId29/r2OIatgLbQiH419H/i4GtdKC+BfsT0mmjhfRQDNwuloTMPdhZStNQrxmROOV0ztYJbnuWr9pyO1aszdu9zRkjhWWIRVwvUlhT/8AVOO/QnFtjIdfXSap5JaV62uBNikL1fTbP2Cawgw6sZpAC+0H5YQLOrhu3DROxU3U9yvNBYqqsy/QuBHbdm/+6q26Z8cq1Ku1MOAKxHLbvKrSsKWb/rjqU6psvIPOr/ljsB1gg47idxolPCngqP2Mrx3MhhKlrdcZvfQVF7lCfOnSQQ8CyUbVOABSIODJ3foNpTMqvQy6UbEn7pkgwV3MABMV+rT2xryej1nEykngpRNmeeToJZUJzXv/Gx8Y6aKaTcciCp9ToUVRIzwHEqKeEe4XyOZf4rRGPKKuh7IxoHtuBu0kz3yGU2lX6cnv5Qo8O8ylEzfzLsZWPtCLUqj/kzgfojL5rgB4nPYD3dhjPdqySHKWwRjQ8UJs0i7pfJIySlj4/7gHUn9yHs/Ni10oei/c2f+WzNKC6LJsqMHvGHelXVjSp/0nceE6HcdD8bbvkxDdRE+uSeC2rw9iTnnQ7cvbBDL+ubt70uD7GF5cMfUzQirSpvc/Xpxo3Ok/mgcvTOsSvrc6Loc2jOZY3zfPKlD68t1WyiBQKjlowjDIVRhOT2FaQVI6iMgNdZco/N9W/YetsPVfrwB4fpxORcaLZXNbuO2hZknLhOIqIIZyvqP61UqagWh1hD7tM7aCrSq1zI0DQ54tSm1bMox42ruTsaHDF7iZufrD+bw5YLo5XQl7ZkhYoCODOVZf+dNSZzKwqWAHPeCKSVBw+dD4cC0+CRnFTVTt1OTsXfyQUsGXby+5x/J3aXHe6YJr7C3AQtluqNgCouKi5tdwp+zOxtgLYjSCAMx/Y2c1jM6w6Nm7nB8a13z+n8C8RMQsJsJzggHVq98Qx0HlusCNNjPOzyCQ7PVGbQCaROPpSX8xtpv2d9pkO/5xnHmLYJlXg3AYx6WSVf+WIouuVwoREfXcIAPmgkRWxLOUDeBNq4ugs44H+XhUW1JvsgmMO2DiUY8rygo8lSFMROJsNqPhX/mLXVLo68mY6t6WtcTxgDY6Ho6ux55R5azHnmt2sms0yrio8zQmV+C7DTCK6gK2SNEP2bMtwoOXZeXkuh5XZpQir7W6l06e6TNkVJr7RgrYpg4idzRkpcyJXlk/oa+HozzbcHrcofol/i6jbAD7+R+gk9s5zG1Zf8Fnr4J89lZABdkQ+WSjjCR669V9R09m6oUl98vqfTE5Xs6GjvulB/CFZuk9cgh6AIPDXOJZ/n9QQJXjR315+eCaLNQ7w0FsKQEV4DbLxj+iG9B6nw6ubtXBsMsb/ws/jF/4h1flI6yqyGCAF6iT8bA3TWaXUL8ioGJX/GKlrXu5LcV1sKgKFLgL50NWisnm26HwjseBWneLPTHjdndrbybl5mAzJ1XLa/8qkmp3LKLcaSVOJG5bq+JJN89syStzb3PRJCoKZxOvr2fXVoaklfwdMhsLMMR7rGO6Hs/XFI2fSIs5+vW6GU90JFBApxB3LjtLRVlM0GRVWR7OyWRIxJbnWpMlVHFdwaJxhMONszu/ieWLeGTRRPvMTvx/Mcejf1zjQO9d1lA8RjRBFjOLN0zMMrHxYQpQvU4+bp8n94YfA9l/hAEJQpU26FbrKjWz70KaQl6J4gsYFEDmX7QkUZSABiTZVGkeGYkYMeODcPjVsrtJvmEHquZUVttMBAR0IRdlmtmQF5VBo3GiNDDVIGcDFYQTRI11j4piQTNCjp7ltmLbbgswIZDIc1mm1sOz3cdHn49BOawr5/5msc3QbQ2rsL5PW0H65PHLM+bsem+y0zyjFJBB53k06aeSDsWZGLB+r45ZB5+KA57qTzQDsDMLS41ZIHJ5DlGm4kCkkcps1sbG6UH3TDOkiJz9ZO9kh9GmCoSwTdisXouCrd/jo2l/FTHY+sfQ4X75b8JlqDKG5GKRPiN6QNDmazEI0YZOxTzm6koQ3e8pDW2F2o/X+YIOQwtv1qWS35yDaSLv2roOh9VQQ+pVSKaZ8GK4qWOql6ZuIAAhAc7ASYNJ+rwI/d37t/7PARJZChSG5w1C6gtWEr58Fh4GXRbA4UD1Ua60MopRR+Vpj/b/JrtLOzYEuvRDb3PgcR90PdMhs2ADJgOQW4Gvwm2Rh0wXQuZNrEgNf0ZKoOZpl1+fP2OZCm40hMWskHhborvtQ3oc3EJ5lcKtGsLLYENebN3YsMfnDJFWe3QmoSDrm/cPk6WZwMNt9CrofMfuvQ782Y+bAZCJMjboej/ZlgCo97mF8CjOS7Ut8m9AyxTruEamjlEZ8u8YAO7hCWb4piF6KL7fl/jU3Zf+HGMX9XB86ArvUhePqP3q7hqpvnjofVrYo/suSzF45/b1Ly6Sy6p6rPyOWlthow31AmR4Ol8J+6ThAgR93lc0g1dcllb3TFcAioEXNaqXBiFQxLLOOwQZKkL6F+L576hvN/ul35wlhXdes7+kzwTA6psD1htxTvHQ+H332bLhZUpxElM1XVC+7V4cy1Sk50ruThhKStWFKLPR6DHRYCERhKiHw+RBCaXk4gYVQYjg7tLzTgx1OximtSYH3qhtzyp0y7Ce+YLaPN1ogCp/Au9vWQ0waZsAitv1Gh2H38gcIPE3F/kU2FsUur+Qs8kXq4ELuS+as7o6nZpdVbvTOiwAD7KKRbPZx2DBD6Z1CttQnTLcFP3Fv0ScQN3ZOYH13Ewbg5++Q0UbNqj2s+4Yt6QtW/OSpcouBWkiwTNcOEzD5EoyT9+DrOwEgsAIYL1gWh+/OcCDO5R+zYEim6GQDZI0kuSBueF4bN6hr3N73a8O8GZF60L+N/dtZtb1nmQGrtd/D185wWRAoEqSlWdWx4JkngoC6gMhjcjTR39vLM/oSQSJd34w2l3KSU1DFAaOk6pK2+rASuhQFXy17HDvUhag/wlYT+e9Bojxpu+SREIg9qd4EypfX0Nn+oug1Gh5nl7MBnlF+eAnYVcLMJ+1k6UsfivvjNWtOYyLW3fNaCQzZL3Nm69SsmFtPs2veh7lF9pq5P3OOTfSaol6FTcA9yZ8dic5jLdVmb1PhAvImUqWR9Fq05BiBNXBfnDM7UwSGEElWBq9y5fkLGu1D/3xqc/A3zPaiHliXrTdsYTmkeOtxrJcTOLs5K78jcrhpi943wtB3wF8orz12TB0mnqngvLIPwKtP4sym9Grpzy/yniftvO62r7izKE7k7EVXgCkzFnsD01bPnBgPY7qXgKBd+7KR2amVOZgGcXcvk73UI9CN0SjS2OOW08diXfYQlocobHLCnIRtWTUyR+qN6xin/fg1u2CgbcZ4kX8d5F7R7hyruDBTQqkLxYrg3muPrkxBn4Ob+w8aTexRmjF2IZjSD6VVCpusqqknHJtlFJJJs3RUjYoEHnyV52QGfahnv3iMbekQDzSR/Ih6SWZuKf/tsJUL1Dayn7McvsNPygKuSZ/7aSiSBWTHCR0+o3XmsEFcv8LVTYflEtNAdC/S3UctWvpNi0sUMEcr+ymRX1VPbvXF/CteOboSS92jlALM7htcTSMxrNb81lfhh7JP/pjoV3d/Zv2dV8LcTxPfu3RbgfW4JJTeBBB6uKSEglro+vOEJ7dIMZNmORc6cGvnBO0HD3x1AvRHUt2x5qyLDKyghW0sOmXHOHlowG1lyLTBbvFhFZUdV3R9vVWp37ExzVlI/u1Y0PEljytNI+fW0PeY6q7LG6Urwd50HWkJW4HMF+bPPKKWtLZHKzcRe+j7EPUgBhyTQ07Z0BNlbtYRojBB2nbtZKvIh9rKvM+KJ72m6B19pOlcuTv8vTMctrmGbh9Uk446MTujPh/437G78IbS8gHaf31VOLoUJL1Kj1YTat01CfkHuqjteQahytbGv0zBeAswY4sE4bZVdnW1FvXH1khWkfylSFWX8Duj/vEo3UKFnKUu+s+KJ0j6U9a75oiyKQZ+bikYp6LChwAQEsTDmPBL9+k9d+1Oj9l27ZDfVOuTbM149I4k8FzGdP89f/12MURqM65W7mdiFXlNpBDxC8zgAedL0rlWy01/u1VNFWBhbadvbloN7mDbHPfvIoMyJhnDi5EWvEJXHAgyx267dEioQ5eCQ9qI/WHNHjOhCso9VEB/ZmXaNNPdMWAMllSTOAc6pVkGDLUUSryAlitSeLMryyOIKGz53TxRpbIMFvrOj69+JKt6DLOHmrVNO0k5OnlncjmSFM61d2eIESnbEhJEsB8bCFFCaEgMSvkFr+s7D9JpQ2P17EuQDiDj5w7zevSlCzMlF6TW7AZmpHV2X6XJ6cl1OF0wyaziZ5No+aa9kXlz12EfWGQll8c9ki9wbgf891gk5LzVvJiRkKGplBHi7q1Ijy0RqEMi9uScSqsBHMPSukNK2TjQLkzxZmUAL8EKmnzQL9Ze/qb+XzeaLtp6NUSLSoBeJ66qHGhxVbGzih/5/VDh4F7fQ654BeBGIjZ9X6m0cG3rpCZtOmzkd0iqWZIuqyIuLKE0eS2WxcIYf2DQNEau5EFwhCEkkk9kSI1TKgnrFzMdx6wThPrabeNECpCOcQu2Bf7NTGeOuUa0WyjhRuszflNFTr/AflzmexzLBg/muRf89zlLQAbN+XiXkaMnWc7KgozFxhqJCyejQTOikHpx76m1w9uIwfnZfG1q8w7UZrnd07uXaK+X8/3YaxP8+ANEu173J2RUhylzjkhOT5qzf6bZzqF8g1nmXPTBBTUGpIZIuDxDOaNRBNraBY+AF2/h3dvCtVrz7aq4RJXP/UOLaardCs0EH9AI+jtABOYjr+BmnVRrGOT3qikJrnaj6blUC6BTmUi1UKwdPzW1slyv63L/vQlQK7NLr9mVs+R8NrLnuywaRZNGvceSbslFYkWsSBIRn9GBR+PTSpwSxPm+Nqu74iNMmaAOrasKpdx7uE8OxXAYPrjXc0fo2f6RKwBvR89ZkAVgFxtezlLqbw5qc9tRMjsZo1P6nfXY9ZGZpf0Z86falTT6PC/WjGnWhi9MvNqmSZuW89pQCwQAIRQgozESu9J1ziEThRl1BYeinefh8eQglVZ5AuiVoCHUGBDsMlekvgTLa/uqw5d3rI606rgcTmmuB/R4IbZ4NTvV2OjqYUNz1kBI598GRQLfFwbsILgc2pTnuOxvq/IZNnZjwCAXpX++bovJC6LtfO3o9zYykOwQaQaw/MnYXSpLP7ugBgJwZXtNods7E8P3hr8NF0YmO0AAsfVqtHwmLSrpJ0tH8TGXd2kXBWctb4Veuyse+ig/k97KGPuDO1dDG7YPFE20SJMRKmacy5YGRvo6+PSP2IIJduoU5vVz21oBoP228wAmjEsCs8UfNxJeh15fWZEnXSIphSZrg6P0iabHOspnIrNbRnqBfoTB8b9HqwdrAlo04klcHeV7/efkeOqxb5GkE8NHAcuaaqVdK4olh5qV6bTPv3QzAZAY1sdz37FyOLPR6eh4jkHFq5C74Ws2UUDn3fifHnKP9OO6QJPxfiJFI5TOCiKPUMDf3D/5vUVJAY36lS0bt8/SysC/VgC4gwjVOfp8Nb1r5QlDstd25u9GGMc5kJDex365Q8ykv8xJ1xx4b6Lq6/FxNh4iymmpBO26Umy8A2Ii/PlhwOjzOdu0DTCysZhRk1uldGHVGC1OJdGiPyt1ocuaZBM/BRENJXa0wjrEziHrPTnP0OJ4OsCWAMOfwu0HDeAuBJDIAuF1fW1l3VLUMuBHm3A6p7LrMNhVghZgScHQ4cGJV14QNxXbQboT8Gdn9K8n1N6EvwzKhByKhwEOb9WmpDm+vycbNQytAgPt4zn10EZxAGhutKWDztxHmTibHBd3yMJZVNVn2/ed4MaHMwZ+P+qYsCxabkA2/7jPDumvaSDVD2y1cZnShoC2OFv9h5PAFUa2l0Kjazc5G3zUD8rbeceNVxjVsmAXCD59Sh5eHlr2lDvcsfSWsHovthCWAikEaelyzlQuO33tsxr8edGmoAi+efwYcf+Q47uNlKxomDn+GM60um+CZ1ZpgHpIcnXYioltPENxGTHxK4VSsDlHvk9RwfAuXWVdiHpruFePQA3G+4NSPK7bcdfXL9rX29D0nx4+I5b5EjgqpiTVFfceWq7jE+hiDarEBVpSOonRRtxIQ3Ynwq1VIQm0aoI+0vfh5o+Ja4GRsw+ufvZRPtIhbE+Vt3/KvOvrIxlZQpN1Qh9nDWws8XdC/jNqBn5NXYa62uK8dR8bIxEMNU8qonxle/ZKtTZqF/UPV39NgyDuGYPQiLuL7xKkBnNuPSxiE0eRa40kOayTnS14d5rvaAaVBbLaU+WOv8PvByq+/BcvP4Jfb91OCGgkWauk+tvyIm5kQro5F0pOwhbaAL3hlHat5fgMHcwF39WebtXflGEHRQaU4GI5Eyt1oQCg5zlEP7XoIuWAJVBfRVTj/WJYf2HgSsvwKzSbd6hmJeqPpIBT1nYUoqkMrPsMxFxRWnNeAG4I7WQ/18YHS5P1GbST6zZXlQ76zs4ml0vIRIr/cOvN3zZVrcGwUIcwvVYWaXl4AIKqpTW7UUq0DFGrMclpqL1oxsJplqY9z4MrnZHeQK6d0uLoa5fqONiGjnYoMO0L4mKE8wXqCjajt515jXbECxvWJHdOjQd9fO0A68KU+1p4U1/cJWLsS0vYPuOQluPEZtycYjPCVKsbQUwdv5yRg4dGuXt/ykunk+nKcGRSGyKJlYyY8yDyxvdGUvxsPl2xAIaAcRrspIde5weJJQLt9M+FfS3KcvlpRsAomhvN3FD8DwHzu8pZlV+RjCGfTG3zd+KvkY0yil4bmKXwF7rZQNDP+q9rFxYK46aWLjxoHbGkhlG2l5M1h+K6KAPrJuUizM+FpiIYgCaL6lLDDApPKi45VxNJUo49Hg88uou2bkyY3KknRKb7jsOXM7r+n8x4CDzJwOl+07JQIPMgC5JjyTyWxa6cocsyjzUj8CvdAx5k3JEr2sy1TWxzEq4eH5DTzuDV/4zJE8vw5iNYyDUTwFFFkbg/znxLvEUJeMSpTYFDHYYJnt7J8Wi5JMCQIgzAREyWkqGGorAoEQQLDE1CMlRsxg6r2XamNQ174fHnDn0oRHrzD33388rsylJxEAN4bvXusud+2nShMRW/tjh2w6fltn7vRKymtbhIqQQNK2kO32pOONrO1SfTeTKpyIckjqxM0UKrBGo8PfYf1CF+bO+OXEPnS66GuV5HEojuSz4MgN3PC+gFY+rTdRJRUKpaMKXcdZ6+FSWANipH1QZzSbspfZdat+gAYP76slc9LsRXaC1Zo8B20mmIC5cWk3D+H0uHzm6BdpdTk7aTLDC88/6F8rZyEvKsMODkgfv838BtoAbtm3yeQS7DfMIPrDgAkrFJUNp0TrwuOSd+C41MGMefhCXgrigO282Jf8soZhRQHWUSv9yokpD7bto0MiZOdaaA3ykCPJKL9rMl16SjW1p6UdFjE8H96wmYcyPQ6QADRf3SuUiHeMneARssvp9GqoaD7FAMwjc7fyHPdB8UiJcXieNvCHjc7QkcdiINS11o+gJoMLQUnTFHnrA5pBw4daEsne1UqI2rXIbWzSkW4sgzqz+hWtGMoZIBd+texP0gyoq6rdhW87hheu5JKJUVjTI3G8YJO/vh3W0O8O1YVhagq04SS3eLUbqJ/8KN8igT7Um0jagey3iTlzomYY8F2NC4kgZWZbGNEyZ0BOWFD7bmLH7cjATB+AmRJ+xW1aHGx4UgUCXpoBjnOzkDOFYXxlBVFWUevmVn9XURKeygmjdHPRaOMqOas2OTR51w6GC+d2IkryAyEse2bLIcrpwOn2LNXZPgcfXyG751VdRFClu0Es+/8zmtVBPUxZt7ih/3TNyJ2O6OynGK77lgRnDoJXEAKXCHfXqeEhpGY0DU4Dnc+ZhMY0GHxUItAbH30+Qd+IYg5glJzngLrbwwwmb9e49som2lY1RTJS8qlzgbXAyL3bIh3Lpnc7LCOxstDGDpsNPUCaB7Ng/VssjQaV4McixzwDyt1XaDfhqfTmSiTOE0lJwZ2QW5dJmIeJ1TcOklQXfe8S4aq0RaZPpr9dKQwnChe7G5imrHhG/12GkVMcWeygxCUgQlL68SBi3mbk4Uz1gt0jSnqyCZa3g16Y6JH8NJEgCeZUU7V9mfp/6rxW5yG9vgFiPTkYhkHVOw8pg27rWt82H7yGujn2aDdrBO3D/J6UC5Ko6HUQtRhbBCz8A/46iTUrm1jrS6BvVoHjFUD2WfFNp3P8SAx1+LGSjO5weFlZ8+MKldvuwrmSBif9uZHYm7RCeruHDSCSoBtU07EPsYFSHAU1Y9dM5mtzyT38wRyNs4xeoJ7iDQaeJLzud6QQxAuLIQuce5UTQxTGI1r59LDU0pG/1eYRP+YidVlNNlDt5VVPeAyj0SpQC2n7Mz4re2gkRkqlwbZEzPr8PU23euhCPwGRQvL7obcWVoQjDW19KYZ4CsTTqHxfRLBDOYpAoIoZWT9m7fYJbFGFRaFQW7IGstXiKa5jUUr57HCHbEuB2jR4B7jLtIYKIZ+c10aabmkCi3zPPXC46bu97cSVR9QCi68qSE+PPCDOG47Qqgy1fNWe5hj6MvgKLCzS+s3QY6I2NR4VAwI6Zc2TMECWpH9JtC4teuIT3GeKo1qTQZzr8AXh6aByIyn7/5MsSZeH3MVN1AWytiM8xP2Oq6eV0vLQFD2B6+9S+K1g/PfU7T2llqP2ywHLa8chhiD+RwKtt+R4GwlMcpTgB9jZjVfasMV69WMYpfP5TbxeqY3A9ieiSbzcycOxeuH9eU6IT9P9qS/HdommDvxHekRiwOmD2AVymrJGf1MV9HnBuJ3HYyW5Xe1XP9YiFJ2SEfOJUDBKIYC7HVNeGOEEV6AfT1ipzCZnn5A0vMYiOa58ewtDCSXLtvXTnRm5rZzL9i0LnAiFwPm+81UUWlO2RV4TUyQjOTkk1rkWBBHKQOn1iK5ojaQglhWZ3uDjbF6NzXRNPx+yKeouJjs8fK4BRVz7zZs/ZpTNiDUMcilTpQ8BpEhpqLuxwQ4JWsmHyS93fI1vMqZwUD9+mXxBlceYH/z9KuazlBSKOkx002OaAdPsZ5g0xjN8m6x2golzz4f8ukDbW7zHDY3cSgiRr0sdkD7wchK6r8WFz+EryARAYvMX0+FjMYA4t/H7aOdTkGplbOgD24bCqVoh4X4IA0OaQJ5Z0Z29j1ccLH1KK+Jo/DX/C6ScIyHnGFBUzRLNz7v3753yXt1/MCanCTm7wqDDsOdBiTtRACnQ36qQzipFjXtl6DzSIbwUoMNdc3qBw9ybLyfxOTk4ynBmvJNFgJpGdRLBrlfIvH6OdlR3xAmuekbO53oYJk/SgaB7Ro/6pkpZJaZkrUWVAO3iEen1F+OaAACgJ+hoq4jHeziqSmHPpOJWPaUzBXGQvirCJFc2kt+IC3Qz3uBr+lkM9TmA9Jif3xreyMa4YNd9FN+mn0wVcixbA5SikSq0kZAYDURWy8ivNYc22s/jDlvM7V0s505zKexnjoc8H988T7E0QbIagiHMp32iUxb2BLnJzjjpTCY8amKVgLapUBA6Ggl2qck1EneabYovhVUB/3f+Hf4tEJdjjVs5qwnU0xZUqqRmP/ckkdNwiH0bdd2SBf0TCgbQUImZ0utJkhT7lVqzesL1bzTWH6oYTGi+bX4qUS3uAMmo6sJI0wH88dMAWWkRQw0JFDvGHTs+Sr0US/lNT2qYncEuYIXEQLaSIbe312Px++UbGeiZ8x0VaWqN2/2bKoKAud5pIGfxYd0nHVA+biPYl6GPpKwIcYn2p+QzQANe9PZXjW91rsTK2LFfKMkfL/1Tf5lUpW7636597LwaeSxd0za2MBn+bGgEe7hRdjYKsPLXqKX03DCdxjoYqifeMQyIqxgbaOunKmb9fYBvbnzXmfRW1TB51YJ/bHQj4RLpeXZ+V1K8HCsat2Rqr+TxhsWwa1XtBK/3nbFWaNw287cmf0mulsXgHF5wD2RepUXfOi8mj87WH9W1kloaSe5wUBtwiUcgrEuNDU/YljWMCMIRmpGLZyvSP87WmDT37bb+G9jKLoNKrPlswG8B4g4NB+wR3JrHWcojI7JLghsTbkmf/cCFxtVn0zHGaTYVAf+Ld07Kz7qT+pzUgDhw1yhlkCZtQwOPGViOjBVj073F3jmr3XwV5MLYp4ktAxNieRJ3esfJ5PtPYZ3yDTu3fil0e5t5beAZEDszy2gU+/4IiNHUsiUOOHLYR2SRdmgngr+NiJfDtk6RXLNmNogf+OuPNiumlHrmHVLgzhciGQR5Hm/7HBzQKEheWP+aPIKnkiWzSUbQWHPYYBXsJf/QhiC6MHEEGfYRSWk23jvH7Habjgh2UsfUmFgzx4sugbOpPpbmY3AMvoR50rWh1SsHnjH/Utmysu5ErIMpwmqEsX0jT6ThCafGQCcV0vJ0AMpXnMGdgXhWBwJcOUisCb0wR3M2/nhfJfE0FjH441R5H2fUJRoVNiuYPcPsJAiBT5WQ1FvHzXSesaFUjfs6j2wLw1y0RpVgv9nOU7I6YPDaNLmJK68YM64pZf8IQVWG5L/T0P2BPxGFh/KsmgTPek4hHJmuQlQ8TdZ/Qm5GhrZJgDVa1ArZ0duHgdzqI4vwHK880vkiPipuRp/GwIbJAqNmVT3e4E3IM8tb9F6zA+nl/6v3QTg0AUll4B1WPySdOlznE8Nc/2bZWl0BKTpl1gZ/xU4oFNS0rbWKQwAfYZwTbOdXTtreWnci6LrpFXrxRRCdlKfkTJTPELb2jLrBQibGDqsi4G5QzNJI+Esd2g/7mw+9hVEB/fc8YIiQNyyNzej5UbiDVVrai2sOmRCuf/3YWjZ296dAhNRLkE9rp31YzF5gPQ6fZXZGa0d05bjJOvMzdJMSkRYx5Gfr00IJ4ivDwA9lA0vO+cdjtDtOSMZiNTyJuR8hIVx6aDme7mKDi608/TsAa6t2AzKeZcohvijNWS4po0Kd7l84GIUBYyxvSXUBBtT+SQvqzQ/v1JcEGZdvYrRoMkBksKIYqyLzzBoFDLRnkGJAJKnaUC999nTt0GujTy4jiwVPDx7L/E78kx7nbPNRgx+FxkXeJTulHjk5OAIqgdIBTGjv7PcMrhMDWDTl2FUBOD1wWvDRlDI8yC0MX4RalLOtOZYBl9uHC2mK4rtSGzeaL7Lj6UGgUCMD0fmoJFZB7XqkSQjJNJKDN6uYGbWI9Ux2lkbvTUzTdpZSvMUOa9WXJkvs9oJC5tN7zY0BtJ7UnQqBM5MLOAJKwb45FXgfEN0BvNcvkq/JdtbHOegjI04AnEpLc9R6Q4rJ8rmAZzwDsDmeyMzO7tAJ5ER583rSBiPTQhnqqe9748WE53lNg/Ak+WA8EV5ZcPr/ULjYD05F82nnafQWVtMerFWWfWZRE1mdxOpYoemkMnC65Yg78Rw8DXlY7Uj6q2roRbeGuZxsZ9sOaBEuRZe+XZ1V/NIyW7117v6rqW8QXAzxM6P5O1uwhq854EeyevgOU9tfJn4pHu6vCnE4i0Iy5+n1gN2dDA9nVMSqG4YCJYe1pqiEEYSTQSnOw3WTaOE7WtpTvLIfhcw07IRyb9O4WcWoj5uCey3/fehjwOZvnM0Evybvp6GWDq52yAFM8l2CfDImUUABgMrvUp8kE5HV+f2EeL7PuC+mzC2Sn6ZlekcA9FHlxLXVees8IESKwCBAqNj1/xn6S5mBH5dDA+hSCUb+gj3EU4eODR2soR3sGynj6AtPDy+mqXOVlgLheCmbAVpEBCfmoJRD/sn4Ywg3Veku6JRnACW9i+XiRIv0GMCnBN3DV8MPxVwR/6Pres5Ehp4pjOXteUv7MwHG+oXbGIUVzVKvPbPw7CfbfroGuffns/pkRATI+IcNDKAUiJG14lGZfZYE571nfdUONGzZdCS3LUxnx0LMrhBc3s5xr86Dflj3RPaXvcUJAWpAZXxae/l29VIQwvjBtPVuMOVNIwYihYjSgOneqVYmOTIJotIQQUdplS2tlUKmHplGc/wyq7xYCGRPU9+5AgXbZ9IVSFRRxtWn7tomS78r0XBObwldpOoc2VQ2iGDkWWTGT9UfDLoD8T5kY+65rsQrG+bk2qws/99LfTuFw+zlfkTsitgK7eVyyhiJ0jQfUBxIeFuBThCEbG0OPBPhvmtOs9EiPjOYgLg+B6d0XeASDXRdIOwdexDdZLLVsfIx0cDuyCStCNpP4f0FR9LDazZww3cCMOIMhqIcEfafN3Sq6VRfOBuTGnXh207LAVVrnPCxJ/gRpr4+d8tqeoQFq+ec16bkHvAPHDmIvmrrDcnRBytCEk+9YKsQDux25F0pXMo+l+YWGQ6GdkdiWuQZrwj+DeWhl8+FkR6selPnlczIOFWjvOjUVjUFH+hT/z1Jkdssy4qA5m4WZn5kDLGEITpJ2cldmgvSiJEgFo6u2adFJYO+OIRlfLr/R4PQeN8loBERLGU/0rXN5r7ya14IUbASx8+k1VlrYXuKty+VMWo4dDPhHvZBSX1X0DRYkxoIDggiy0dLwZeic2ZtT1niaPSgI9YIK1IbrEAADDR/KXk4ifQqrtUEStfzmZ2dIrKiPJvmXdfzgFiLZ8QLkBLGJF/+effGOlOh4RkZYKaHbO2F2+kmJs66bktIZbCtt7ssgZ6n/PGZpkd4ThqWpOT9WYMK2bsp3EZhYgmzOBPirpWJyJ16ugbk5HwbrXLkJAy2kyKYjh8/TBAQI4eAju3NZlbopK3CTj03n2v2YaNL1keLjoAE0CM+Pb2hDwOKd/YwnTv56PzfjyjmKppmlAyQYh8LUKyPFnGsj/Yom0dsnGhghJ2frQjP9MUJBWJEJ11Nxp/eaJK4Z0qGbY0oN4pd47D4sEjyip/q3QoqtVP34CnoU10l+HK7QIaH/dVuZIcBzDsZEwyvYBTleuM2b03rEUjNUAKpgk+Lvb1SR7yugSdCYVm1mAl2Whzs+4GvZRJbjaGunkOXoJWecGGPZuDCRONwk5oKL6TvjDBO0j70iwYwdUoc6yi31Xs5GCoZNOKNdwq0NxBwwrkFXUBeQlJUtvzMPhQqKqh5G2wQcexdalqZ1xK8D1RFQyjPzIaW2HO7aHIVTyOQRPpNhiIPZ2rDrF8Tu+SHL0AfWCrDzG5QbwIumtt8Wx48tw3SnsZijVRdXFWUFpOKipsHp2DtRAVFRzyzjFPZBZ2iH+Bk7qSCq+06R8S0b34pN6XmxwfRK7rPcXCUyonZQToC6OOLocy+FPZjBWOGjHsnYsEq9DlChWairfboqcGfYJKE999XS+Xo21KU2R3FLIx19ew5F6YRgN4lW+4xuYNnIqjzl07c0RxqeHrYgEOP774vx6UbS3X8ak/2xMMgzcntTfNDPq8U/5XkYVLDXi3PmDJKpg+bgDqJpXDalhbehOjY2R7twYd2gIe7AVqnT2s6U2wFMQdjfPgUaymfK/L9N0x6PuHQQQDI3TdpMEgOnjbjUlqNiLSIibthfxdTUdPf2lw8hjqsvUCjN04JMkmQS7Bp2KpPMd5QG0z+DrXyvFEvcPq7dkDAfIAuofsJNW2v+GvJ31NziTIgtm9G3fMO0aoEypNNZrGuddHtQ/seJJeL/3vE2vlhZsm1OokYhq7Odam758x75GavAKvmr37o3Wpu+/75oAEIpKYYIllmvprwZaFX7ULaO1hZjzR3wTICBztAVd7sZ/12FHXr84+uJegTooEGT+niv+VRrc6jk8bkmdDhcXxxzocZ0iaDzZwgu3vnAcbQT6fKKs9+dXsLwv5k4nOVB1yWIKnDqC9wSLKnRXAEZFQ4cp8Tjpn/pTKayXsn6GYlhAP1aMOz00NE7vPYuCHnmQ5HTOGXx5PRE7MsVvcuyUqORCV0HSK//jj1gpfm/u2fayKR8tZn0n0plOzbXhvC1lH07jD3ooxGRUQeBeeOnlUCIDAJCPGsPj+c4QeIjcKPiE1Wxv1e14rTfyHDeMs9zd6WqsC86d4i5joHZx0wEbxoLYjwosRzo2qKZqfWj75V6SM9wPWJ8gTjEIDFj2rOBzP2uMeOom/SeN54PpF9HHTFJ8VibrgplbE3yjo5p+0VPtfm+emeHP99IQWvZiQcjjGC77oQwGvnOXLPQDOA5T1nbH3qvreOHKoQFMKzs/YMT1zDOwwELUqzpen8d7T6xLyy7R0IwSDqwOsWXEtyIw1hLpuAP0AFgZ923HykDjSwiClBtxR+NESQFr1x0wAE/obJV4vga/oU3vQWRXjxJmGNJkEyiSCsvk+AmNw5Oj+r4RnVcC1n5eq31ydMwvw/db3+pcZaXs+90Gux3oH9EFvyn4vsmp8CbNO+dfbcCGWwWLfdrKvLm5QJ3giHO8RRzQA0Zw6/yClKtpnF+TAyOvJXA9WlI16h5dESaTDhpAvT8t3RPlZ2l9aMqCaBKQf5A5FrRHRgLDTsJPYPhLLbXSWRAl/NiSlDzBrc4h0udlogLyVXe1qY64yIu9l08PtjFr3NgjVU4BzxSSjttfyhrcbSAbPnQHcmbs33hHqvqBJFnwC11/2bvYXDu5Wi1HdeJy5YZRcEuyHh2uzQTHDt/YCibllc7R/wWJdMtMpVIbrFmH4Qzeyg6vWTX3BzNf74FqBFRX6PSt3DXxAILonbFf0sBn2o36rJBe5OTxReovlkBf5CmycRIIrQ3DhsP/YA8wwqZQlfRBD7BcUjBe48b0K60xsh5+XDPKnw/gx31SOwL94yORTdYP5i3zv9fUfUG86lUTzdmqQtt51Jw0BOUmFh8jCRJL0D9K0aPyrftZdGXJhInXQ3HchpagDw+DImO6GSkRtkcXesM+0byLnDq8N6fYfkFdXuEuGeTqQFNvvijbX0rVLsj+Gtx1bSy/U7Nj2uVjgCxB/Ao/7lzeUKO1HbYZhIdk9tIsbnF3vzqEQZIgEow5lcuLjXVGqEwowmuasmq4YM5xR6CRT2AWGcHbS05+FbWZT6zCuhJ8Cq1Kw0uQxk98UzIT1c93xPguHNa0KTuW1Ci9FfXKITQbSoyy0N/T0Yqb88FEIPTwRI7a3VMH3iFdmEgCH57Lk74Wif99Y8eC1E4PvixBFYZ3p6cd+KHT/EJOidHjUKFTEyhw25w8CFHpNviWwdS9XSDTnAS4Q//y9aZfd+QptS6qfQXuWe9GhFc8rq2KXF51caBZ4jcKBSsGlbUP2dLC0sVemLw5Wy8t6AqwmH+qR2rR6ZRaiBmN6bbP+CCf5JhlPUnxltMUYJJz8jNLlojFNXa0cB1l/PnQn3pSTxVZDeedT+jmvBzW8p4dap0S61omENl6PRKknoOCldNsL8ELnkqF5wucZH6zUgUnVrIX5YmfRJ+ahrnw+wUQwDF4gWh4lcWRK7Hn0qp6McUnBKWXOIZm0PncvtPWH1gxkSdFyeINIFfANrV8bnEcxisAhcs72irOS7zQZV/jsjVh7DwCguTZ2ylOP4uyXSBGS1ccE+pRBDxj1otar71sIXNC6TbaX0GmV5sj2xAFRdSpXhuKD35Sj+3C7luJgYG+vzqJUqrOk8eJmfXQxlFPERzrsQmqD/b6XTFmbGFbmAM/Wjp9fiLx4WMmxUwk/ftO4GxnYF86rNSAyeLef3u/4r+OdClxp0qAADYdN82UqcL6HcuszeUAsjPS+KxqmwtmbqZGneSQ3uw5kwofhSz7wuMsVDEmjg6KSudX9QkiLR+Ya5sABUJzvj0Z8LSbnJd7asRQN+G2ZG2Ud3REBY8mwSeUNWC3VpX5nm6OA2XyNb/gB1Wol2sI8pmP++Fdch7awcgyVLCbvoXbSWBX+PsfPHSx53zd+HkjkzfSl3ToyFyb2Mg3rGs7ijgQ7MMANrGj8KQg1+0zBOzWVRo/D5qZZgic0O/AreILGOP2vPEtvMYBcNTdNOj9UYc1nouKAUihl8WNozqM3C2eHbvowEqc71nV1j0bxRGgrnKbeExwJiP7hNQ0AgkTfOwyw9hNVHvIfjNpP53AzPUhmHqxh9znowFLEi+QayoV1qA/vac0rTqKNMRLx+2xiikzTnSi8woXx3QdxDUGK1C04ZQFGNTmabD1ga7/39urAWMHUE9BtA/kLAIrsAzyGqlADbscIGgtIHhQkJ2BV9NCkMdNb2QVdqLg/wcyuyOFxDvceIItdN1Sa0fbs0nFz5yI1lrOsv/cHEoVs39NBzreCRss37fcOhVmVLodSMNJ+QUzFfdXXEu3+/prGmF7JeRGRguIMB4MuRmjDbvfJhcU1fQILPXPuudV5cjmoiU8zsVeuoXfMuB3KPMMSDuEyS+zsrJnSLco9oVMtkIIrSK9eD0Qp47bpbUBgXmaYujQeLThxSiWTL7jNnrgzxUMiCxZgfmeZuD2nAXl7xM2SDYcspvUqBI2QRdrlprkuJhE23Syst2ShCi3XbfrtUSa7fpqnLl12NKNdTScs5OBqK3s0O5ryetpTrUkeHkcPKQ6ieR1m432aSOe3ydwJTajJlX/x9Lfl7aqSXvtCG9m6n2DqV6cu1c7FgjKTbr5FYUE4Tf1tBPjyUmRCHaZC9KaXa8mc1AK0OtFQyqirgGuyFebUvqiVaaOhHW9WdyO3sCOfF60njJtEaAL6VWKFinUhsTKyYsp5BSbo2oz+0tJh1s7ZrR3MG2MChvS81lC0wXhABy8nSP2ZGutUpAKcl6eOq42HSGQUnhQFF3Njj1DuCuuda5pRyy/LiH87asqxMpOIDzj1WhLXh/wkGDAxthS3cv79rq+F9AIA8H1BRuEFjzK5OPnGMCaKKEHgiZXm5pswIFXdFuBlt12iOsntClzAnBQKOJ0dbXuFKGri2lVwBZ7SGJOsekd1lyMis3J+SUq2KPqpKuUHWe2csa/OAlAOG0TByKs7nV76XVliSSMbbZETqg5S/4PfQ8meOdpxCceksdNjU6k/ObRgsVFMUS+L9rMz7nfSTaWUXq5o5lDCzAnv//G7eAxRUCoAKXHqyJqOjMUkQ8fRtDEs2d+vS4xbJODCI7PKvt9zs1gNDFlJ2pwi37GDWMXaUP+3NtqH2L4cNq+gsOSgRSQRVzKKPxkunLeUk8W3gc+chkh1hfBcduRVa2fJgDgPYRjDkalrxXiW9yhrvByWrcy0brPcTJLscqLOTzCvD3aKHsGqVONJCDf5nXdGgC36xFPWp7GvaCDB/7RS2Pddf1phOEzqNKsAkIG4xGLvYK2N28Q3XhIhJG2j+rgLWJ+GSj+AFJ6I926Y04v2pkjiDKcq+xbbXfVWkkJRgBA390PsD1Eb7MPSLbZbUWcoq3a79gZq1AJ4Obz+2poLHPVhXUgKoDUePsfABnYUoq60i7bsUSGqSXDo51O7pxB5qcoQ2GkVQDWatiWHmaw37VmlXWfYVlQuskAlllT/QJ1lANr+vXKkEsyaASLXeRf66Efq5ag+0fUfTD/hVhP4ouo7AR0FMmwDAf6ttAePfOMp7CJ3WfAoAIs6Wz0VCLp5lJ71F60LgJIjKyIW+Fn4B4LOJO7oJCb54U4W+7mA98LukLZedD6h6m7fKH31yEM76+UTK5l5y5xtIDEiExJEPeXp+0XsSpCt3Cpnm9gpksu9SCMcUhSQrHtWe86PBCQjW7BSMrOt1Rm17J/CRW1/CUiCLjzuUd9X3r8+tUGmcAPYc+FGEBulsvc8lzVJ1rV3aSMhwKYsp8EiJ4thf2dz8ggTWd/wkphP45XzJzHPUvMBc4v11eWuH25KTuucDkh1GHyVr5tKIgtQmhA4xDeKljm9R3HsjCoDLCX0+G8UkwAetiRzRRlynjt0w0ZGLenppmHfTrCdpBlWw6VASRTaghjEYgr0k82R80DLd7bC1hDrwWkcUZZ0kYChSmUZjkNZkm7800QUC9QUydsj23qTGJa5d4CeBxJaFoTSSyhW+Lq25iza+pFKASK1YIlqvG3Hrsi6/ctYRhloiPUUx9zIRL4mTv4rbZvUfpYu8FDpS8sHcIJYn/Q9yiHM8YXrfuD9SbV408V3neVROajXJX68z3oEs9duIDrFTHJLx3+x8sJ6SZx8ov1OoxLK/RrYr5yZ22fSIb9P//Yh4vfYbHmZB/0JdpRTcbw5crTvNrPAUUWlPlaFHtwlvvABmDj4/hJArH88N5q0TtZvOXjtsnSPJWbF3F1aMKdkuAjRrFJcwD+FWfAnOOuGmYw8T4XDbD5e1O9ykYNM34h84HgN4qxgo1/BD204GvjAJJLtGE3ctk6ZnJWLrNb7mZE9F4lsYpJ6hC6MsVMCj/c0ciPFAcV3cGL5Q7llA8zyQ2BDTwlDkE1Hlc1OZx7TGOMTUNz+wo3MgKV4AAfk9CnKiv/2UizlaAptTfbdqPcudXD7n/eYIO2w5+Jish+zgB/bKClzpljavPLaPcuQS0VXQawh+XuY1stgHCFXga1PATJBD7qAT69zPAbFSJICrYYZhHqMztLXCLCR8ElGXFMRF4QgexA3PiqMs5lRM6p9MMMMNPwfj25LJrh0ugFe00ttX90PF0d06AeokhQcstQyPey+EwJ0vQCJY5KT7JvFE2p/WZPR3fUYazdxiiG25dRoRZ8ARG2/Pn3De3OKQsZ04gtyipPQ9q8RRl7DsXQA7g6BlbUryvvMG9Lmx39rnjugUKkT+Oro5fTnmvAfY2HFNZgxwaksvsPC+44InVZuVnfU0r5gKi1G7glsEGj5s42QJlSpC+wyT+guc1obCamSwRqRAuA1Kfa4gbAM44N4FzB5NG8XsUdeC7QNVVjaxUm3wleqc2anXeT5In2NOAbSLN3aGiyhq3sER55fyzvuRt833EvsmQT0yel9Boq1rYuroD8uXhM1ZrNX2ZqCB96uES0Xqxoocy081iXtHGdllDdyJ4HRLFVXYG8hAP4NX+WeZf2bIvlAuQ7O15ZUi/YVp3hiFyp6TZYifyA0lAKr4AQ2yI8nLWr+shuVhvt1Dc+WCVPNogbq8NHA4LVpAU5OsHf4P67CIAwI0rEc3oOcRPO01uO0E96IuSxRZtCRnaE7kAetG3BXrvckuA/j6gsLXu99OSfHDWrn1qIoIZX9yV/s2RO4Snk5ivjAYDYkIuf+2yVHiJKofYwtyWYP5oUWoYvxU0TKEg6HXd/gzDjkWJiUTWI8reUCUEPWrkjhdNpSeZwNHhJPEdlrQxnnAHrwk2wwZtsy8of2sHGiVHXp+ZTZxJaYfTmW+q19ZA2K70XxFmyQyqZRzOtdJ+mkyciMoDfGEI8dAPUHJE35oN65csH+K11ZdRC40p2iAp1hwr7+stDsdSE0U5lofhVJ/lMVkf5i7NimvpIMEhQec3TvRbMvAoUnm4OxkKH9gMP/DYihlD31jt3iNAa69CIa2YbxaNJ1TbaGQ3XN+k/fWEgfg1N9zva9vUawAhjHJ3vPokd/YJVtKjsBRY1zARO/OrT8XxOUZ0HX4AcC5ihrqGNb/vUCX05AOQ16Kf1TzpGSI+5tlyM3JcNvvOPQz4XJWxLKoWMGSTn+OXmivZflViYPLs7xHM8o6QF5iAk3XAcveG1PQIuOLbTTO2jSrkOjQSNojLtCHCqI3tWsYw3EgSBTyVFPRDjvN7zl7F5ySZS1LRWk07rdag4gTvX8ksIG04hu+tmT9LoxXq6Nyr60jdnwB9pqTEjjX8j9UjtY20CL6b1u6qjuI3m4nY7JQSaWpkXYO0I/l4wz2WXpH+7q7Hug/wmzPcnG7ZOq+CMrQTsqobaEeeMb+uFlowbkUmMvxy7klSMayR1iBgAZiFyAHqVsezo6Zb/c5r90uY8POsjTOAq+Rf997eyDWinbW5ANCjHIPIykoBw5ikCSZq6KcY5O5EKWIsBb4eJk+2p81FyC89/Hm6c40IdpfdvMy2nP4IjZjOdpMTXuouM5WNVpkf8aUkc+tFHOZpAc9ttbbJPreM27GcoRZlZ2PrR3aRtsdsToChCvi6jFkvkUo80luHe0q/1KYFIwgsa9oW3yq5yfSqndKSRdXdvrID4W7H50/+zHmOmvSRRnn2uis8rtK3TKBXqlSGnmsX4Ae7Qzs+yHTgVEKtR9xLMY84WqMkM1Qoyb0al4Bxh65QOWE2Y13fAXMNkL8htiPc2fVYdiax82Gzkg6Kuyezk9dtV/HbRJjTLF37oe0DlmlZyQfxUTfpX1x2x0m3Io40keZjmLUQmpTYFE5/79dTiJAn0rJhgen78tbZ3VqGVf22J9KVjVHqypQNIwgl+HXRUUsVAC8j1oueSoGgP9q4EUw/t3U4S4GSKg1db3tb4aRiJs2weBV4Lm5YfKPMb9Jl6NSSNmSWPE9+38k6uoYBNsyrlVnLrPfLRhPULSvfH1dfMzjuvINvxwALlbVwQq3CJQZS+X4RuE+dE8tFxSX7kfuVJvTrWk1boYYywBk6G13droLE7tmoFc2J9mn9UsrbdbhXtxszEmafHJDqfXWn7z6AgY3xMk2csOzyIhr6fxtugIXGT3n/WJsgHq0vxj9VGuz+j6o4TX6+zTFVoT52+k8kl9SKb76S0oMNXO+B4XmeLhLHTzHqdLuabzy0uLLTDxg8APe8kXffuPyKDaZ/6nMlYscqPGiT6vcCSVy2Pag1YNgy9bnN0P1DSf6kji9Iiy17S7Sn6BZMtHLZyy7Ik4fLbCZNgdGOgUj9BEVu8djedLdr1tM3q7ih2tFEiLuBwuOPUwoP4xz5iSrxMEEYwJL5OaiOQ0YiIUDsEDVhUdmlHFV1tDPABFW518r+Bv3RyxhDfVpOwFgDxi568Vyg5M7EFE4lEia0ZakroznMs/Q+erKdLnI3GQSb4DTOZDVPp3Ag66dO1nsfPU0rVx92++jSn4no9PnAqa/WMONhHIotBEyoL9OwTdB0SviYGhI6vRGrHMB51H2VEAkH0EiYlfi25DVOY0rZsBESTPRqRBCpcYtLJkR7BSlxKLSHYgwO4BwKeFAqfHoC/2kQAUOdrwojXRIGMEd3OgxnD7JmY/wO46wqK9CzS1Gvw1KJcSG8hNuvOwF4w7cet05bsWvf0wFZJfesdRcIo3OqAv3Tgqdy4sFS+gi1xjao5AoWJwcrZw9Dcs2lZjjE74Yxh1QSkyAb6lXbR5kGcY8UcS3msYwvWq44qRtK2V1OUwN4s0cxMUeJhPcTrg9iOgoQU4qGj7HOoImMyy375jiDSExYcSyu+/SrY1RX5jHIhSoygTDb8F8NhN2IMfdUWmurRpPdG2mQtSNwj0877CtzuMsdleJdjMdXEbsEzmlDESfkXq+Bc63p2CbdH4rvpCCwpbutqTATfGtcwEcSz9C4frpS9Fb0dRzMOfhkssZwoAdN0tlk/a5C47LmeRB3PlWkAA9o4MGXBDF6le+fpz6oPdJv3vxKXz1TIordUAf04pTvGAyjS38Pj3uTgoc+sACro+I8Nbb0rvjwBMPYahw+JI9TSmeE6wTJaOpf5BAGzSaOTej1s+5FCk2jGhJQOjpokwrfmuE0gVSJ9HQCbhg/GA6tda56TldTgQLhE3anCy0x6cW2BYmIqIlnUsbm/BRjA88SrD7N2Iax6qlx0Z1TWM4LNoRlO6fOHhjIp0X9ZOP/+DO/Caq0kM1xFw4XJF9UN41+jkwD23cmHz09hmci7mWSk3fBeFeFyjE57EqJJCo8Oiy2VzYjQRulK9d8PV10VyvRGaf7lwGjiLuc9+hEK+MEo9hnCF0lU+uxxKh9suJ2LANPaDyEex6cqHh80IGmyM7vTeCRhGIumDfvcxUQ+ln0H/VjD5x8cOqFOuxXmGhtZNdWvptVLRPzrAA0jauRhkKF4H+hFh4P9B2j/GMQRg73PYoo2Ce0acrVfmyV9rOM++wSoT6lqmYYDh7NyI+2KmENVEfh/9KHnDN0eWpKeiwv9NKq9T90UfxY80X9D/2OsUlz2+loGL3LOmAXEF+0Wap2UEgjICzwDiLU9MmvY5R5vR+wQSHfSiA8ERomAGTNU5QJ8awE37rw6mFmCVyA2uY0tfLg6X51D+x/vRswAjz1frsKyG0xRN0jbSQmU4TzkvtlYDgziOwANxLcryFX/61Wk+s+eAUSAidZ4v7nj83NbdXI6hokFwCi8cAD7Gg3yNOzBz2oQSmeNNs1QRpRAZLSpHo7UjaGNzweFusIdvtgfEvt+2cV29+vLYBFAKx+DoQfMFj8Jb8+VmOaOncfAqcDbN9L06O70Ivb/QLcGjQjJD8BH5kneaU/HTBjJKklAotdNWmLkdALuvPUlU9INuUTIyOkFQjaSGa3cwEXw04lXN7scMsEq2a7c5+852XMpPDLp5VcHuxFayiWsb2Den2cw5J0Db+d4MrjJigOkW80iR6l1dy5P8r9jeJewLQiTrFQ0++BrXAIa+phRe/pgl3TOlTxGTNaMEFF0G35VZHZJsGakEOiLTlKfZ1ORLXVJ2WR8q7XIwgbXvZBX2GHOqb2AEdXaw9HOz1bS0AzC9ozGT4Q/+F98WCEJHmEqV4lQ4BDECFbt3E5kENJImW66rQPtufOLK6MRIdmVhmEcZ8aexhV4gFEbojsXYi6pv0jmf/KDXW5Mcf01f5MBhgmpS3DvEFY1vzmZc8tUWaIBPch6ymtGo/k5TBb0dkn9oMCyzzUmNAMvddXA4L+JJDkht3LV0113ryIM1k2J04Wj8t0ZfhQIF0gqsbwtEXOTFhWyJyyohUA11Z2hERDh1BoiycP0n8hq4F6Vzx1oc+jz641X6db9wrarCZKA0HTFseKVG6uct9eUf4fPjL4KDZrFc/TAyZDrzxEpmi4utLqDRYl/mIOj7I39DzqGjL0LJY1lrLLZw0HSP4AS9KVYmAFuYtPMrEa2wt+Ip2BnT88aaa/Frr6zMJlrBLOQZROlQETnMymAetX0h47SQEn9FRsQaAees9Hyfo2rwn6Vrex2xOFPWhAZ8QzKEIp9tQfC4hMZZUVXonwAz1LFqeabgwu3DFr/8D6EDMtvTXcuSK6TZmC5x0Tod+iVsmEg5bC99C8aE9QOKmkUCwCrlayfGK/mlb8Bv9QA1Cc7UVYcHseWQbTsWiI3HNCJChprxl20RlbmkkFAOQqWbyeVOd30iK572gi0Wshso8DkW1hwQR3HCR4XJw2KnIhFIVaXWxt6bQtTW7uJK4kLgKYiaFJd2o+dCUCCXp3w3J3upMNiqBT/toQCyaC1Q+U/QymTzQBbNZLua5xiI0TJXwCL4qSaZkCP3z64g1z3sgQ+iuRqDQ+a5FygCfqrM1TxwNgQSuYT3pWOblGFJuF4uaPl+eaCrm53lPtLtmp1lYHRKlI0ensyYvWB58W3hwRD0ge2v/1g7iJVgfP6JdtRL2BYbHVaNskUiaH3lyqK+BVrN7UQ/AoSJMZWvjCNgRCosKhAIf7/xBUIvqd2rHl/7hT5fM/xTBCocXedWCL0vsTAIBAQW6X++n3pqR1VwedkV/FRbxYz5o79DxTfGFCzRwqhvFg3Qi/MjIAVLoAH8O0TByk62kqu5SxfKgWb2GY1KRKLiYRVEm0SAfRbcT0vaun+vZb5OVZBOzCVCEL0QTgtBqqx/G+BqhaPzRGLWSeg6RuE6b3tIwHBfvpIuRI8Jw0/7/CRrR7atm+50TBcJ0YBjGNSOBPBKxxxs3dFM+FxlM934M7fln23rJBf23kc5QaiKX5iDoNS6MDfRclst6MdT24+zjos79qYlcY2xgcAse1IfA52bLyB6758GmsfyJgPTIbJ7e4ACs76sPNP30SwXnJi61C4obwdvBFZn4+9Ogi42f9+xgNeAFhGBYD4rvjBY+fR0w5NWTWp70oAMqbvCJ2Xnja7HAsaHoM/JsqeR9if9y1GIJML4EnWxzHeLQz7KEwkLvis5CfP1bQl7oiQkPwk5cH0RAccbSa/S/sZ8zj64CCescusvK14ww/k8gkQqMDLMjof2VsKUP/5TgFz9J6BnjYprkMMPVOy9jPJERYHnRJoehXjakzA4NA9IA+zDPEwugKd4/R5jSm5scqC8CDY0pZVgxbECusZJq5cKNi1oxOCEyRupAz1QZwAb9NmQxOubr0v32A74T9ckIK12DZNVjlcQwQlL6Rtr1+gYv6S9vJevxl3rjoKYpqJiHf3OJ6f1Ay8yrPH7+AMwHreUKx+MpkQq/9ORzdI3oOv47tniUjqctd9elMK7TOtS1jJYYYrmMUXtNxo3knTu/ZVhZ47pPhvTT2vyX88Avn8C4xUdSHxOm3fW4b9zDvbjDSjpG4S9i7lm20HtDjyDpZGVAPrg3G0Pj8St/ND+AyOKEqB5Ye9FsTvYXcsc0lqVwrbkrtmDTAvEM/q8tBTcovSiPp1zE/Hc4XXexTNHMWlBOzkBTEUiA82IwMxqIVPhrjGa6BPj9M/3FFXQFHm3WhWer0rs4xelA+03g5Sz2m4rtpxO8yRdQKjs0+pejnuOw5lMHka27t6N3c42IGbSOc7hKl2vd3kcN9okyS4SXp3KNONFpUzLYVCEELfDY0LJL0E4UiR+JItUOJfrWGYAWw4iCZiwzis16I+weOqdva6aGU+QCGE0U+4VEv19m4CPv5ASxDUVUwofgfwwfQsJyF1rp1UKvlbK96mP2BbatcotJIM/ot9lBJnnaM7C379f+6etfkUktQQDLlKWvThJD6U8M1uuRWdavy74Qpsp3QADir2iUMWRZJ/WGHZCP4vEbiV/J3mIcMeD7j/e0f5E2T/26Nhtl/NvYqa7qq7eXtQSqRTJcz9g8iejJWIevq58wXZTEe5BVM6JYNTH58lkzrxiSTeHb66nQSiP2/ummMdt9WaLWVA1TSCnh+SkAHaGOMcBOjsJoTu24MgyVfvIRif07jx7gbLvjB21c+Psl5xKZFAEwB3Xe5O3peNGKUKtvsoKoTwGN0jc9ytfzWptd1R7A03FbYmjcWZ7qQoIAIxKnKlYExmIAq9WGIbsnFVzMZ3zxQ7GNgzyU7hdPQqf47yNQZfAogP2FTh9QZgMyYm6aqRoWFPJWgJhZNxPdqQ89fe7VuJObEkKfLIjAp1jeEJ+hwk7u/BO4IPQSY6+/IaSgw4YIhtWJCweb7D8QWYuc9/YtjvfX3U1PkUQxodEp8p37OClu8G94CU2GLgwrTItmKN6JBybl+qRpu9+FzuR3w+6ZRzILgtYf0itgDb3bbcbL1gneRnBDaLj1k7qwuU0ja9gdeKv69zFv9EVuM7GTVH2RnCtXJQowyvdPmOlHLpxrR3BIYWIRiy7h4x/HhUoEdrIKWgyZg2aWRjTSShlFLsWljOFk+gLHkqAwP5cj+7y+K7dsmg/t/ay/qaiY+vhYl3KTOmrPbRUfbt5mFkuLjgv6suvZAaYquTrOR62h/cW++hbOk1cKQgPrEPC3VDQ9dEnazzZpyveHn2N/RcMJyC2Mkjgw+0DIRRI2a2H03urrhqPFaKthoqWFHcCRPy6JbVFHJp8muWcNkMTwe45Xe+Bke/ISywDx6Wi+38L2jJG69mQwmGZsc7Jby+Vp7Ms4bCTox/ciKOeA44c+nqBgK7TiaGigWudlfaMENTWt1il+MxVmbEqj+mZHpkectUsqCNIrdIG4fjlbRL8pNnevQ/+c2IGySZlejJgX75Hg3ANrpftaAQm+cByKWAndtT2PXW/9Bi3vPoh8kYGsZo56NIW4nu8T5EWhWbweL0ao6vlllPy3V0b4J7MAzTMHCSJDDtFT8YJozSBaAbpDUjLPMgjs3EQNPPkIAsP0yM37IMt5aWjhe/shPdw/sY3+W0IDXF7HhFHS2n14l3qGHd8nGP5UiGNxeQw2MeGBHgbjnuHkBqxN0kNhEw+T+HohvbTy2AB76AnebWZw00pZNA+YiVLfxXfNsUwFTCTq+P8EVFp6IK8ChJuHkpqwIYhjO0WOuLidjLSyAGvHxAR7K0PKpygJ4uugj2FF8gS/Wmcb1o8UKFNKe2fIeQOOCMRi0EYbltmmZO/rX+cB3o+EXqxB0HlijM/uwLV9h9Bi0zUxcOFEaLum9tkpBc5Qlo93TW33EOMq/hmARg7RLvMgitEl7kMzhkRPzm5ShkhD/dVWmzyYXi6eOzkjwG6PgDoNMYw6NVQPKMNN7Qq0YYFSHvp5FMwSadzrzigQhdAhdRdQ3pWg0MXNX8FAslXKLyzse1DAKVCpommNgmVJpBbmy0YDdt10QyWCmAmFO2M25HvIxrfcBpBrRlzGo1IaQXdxLdjgs8qFxiGhW6ft3Ddv9IfwyZ2Ai/lSayF61MpXrGwiFSfWQry7ckJ0RtG/WxJU6MTrO7tl7DmOBojGlLezFX2OKLhDhg3WsAZnr3n36fVwzyLU7k5kvS0y//JTtp1ThiVZSf/2ouWbZfNy1hJwBmgQSGuQs0iFo7Gcb1kBOO6BXsdt58cy32jsaILFkgNrjCP4YgzerGFtrBMHtpTo75GBJls9vBA/VpaepJ75Vr9q5ZiCcxUEPTu4KlwNdHTc5XavHLwpKQlSWuSH9If86zR2jwTixQAxPkOd6T87tfwhYxZs5417lc6kYhVyuYEHAQYC2JVpl6vQYDnhkvDaOcFt1zqwElH+dpKalRd3luuhEnbnXiPiFoE60zFYaO/Sfl5gxumj+/dsnk504F/2p24k0uvbJ3KFGbJ+eWS8zs3vPifvur/oVZ/M4C1mXI93HZkAYmeLbRk6SGLRNJQGs9wdHHYgBVu44TU6jYtWkUl44ii54OnhPKdkjf422uiNTn+Goupmvt+3ZqKIfJIYKkkqxdwIYHYjCJO3tFMyVuzyv65wGzE6KWYpPw62S13yndhKjTUR9RwAYKYcE9mZi3BI/4nHm7+R8T4Nn9wb3BUdgpo5wkQnP+zsguIoM3kV+lJux6pVlN+wYqtcS919VkQgcG+rmVz7P1p8LlvXtiIA0mmR6u5r97W2qe3B4o0h7GvuOxUg3DVZF255JMISbAUH10Fl+95viqYbhh3ldnGwOVbCbVFBNN2g8Bd/KbQ/J6Wd/MYDWYqxYthGrkF9RabuHBtONnsPIh6jLNeI8eJHOYlIkZnbZj3SbYfm9vT0Wk2PVwEv7AyJnPSaRMeXg5NLqgEirL9ipkQyYb3MM+TBt1irndM/bKowk2Qc/LOkN2AzugAM6CQRF4HkYaCCSIcx6wPQM+Tbd4bYh/Vj1kW/iMnSKkdPZA79pybe1pw1CGjm7ecuAcJbhKYlDElPV2KYRcDCcXGsMegLNcVwxph5yg0mmMmE08zKdr+OFW6U5xMx6fr53B7qATWumyaodzMCpOHgt6XCueDHqrE7k7iN/rgX0kpMAMic0x8VCjO7CIHfxVmcyrs62l25Q8Wt/5iXLxQAFt4y7nCVUqdtkjTxsXG5Fnve0+mTWLy6fZWR7R5BlzZpoXY5KIr4H4etvzn32O1+IKRf5AeKryH+TEr8mZ89ZeDg3YEaM0TZtL4IyA1BljntzBAfkLmhMzxkxl+jpAX4+D+rPRdeBPSO6Anb6qkzgCYmafQuaDpnEs7OdoK6QwRv4HmQrHTblDf5AZjCZhKG1nck9tHL1ANWwFv0kg9SNqP8/HfPvPTBMPbhb3b7uF3DpH3DhMLKYE6eFTtEMK0wWVCeh3n1rR9hWSho5YpyYsSqLgHwBLlpAqb5aRCRAfZuf+qsVRrkcbfE5fQlwiki5UhhyhYrLxdcIlap6lowGyMkAAAAA==" alt="Joseph Cristiano" style="object-position:50% 25%"></figure>
+      <figure style="background:#fff"><img src="./steel-gusset-cad.png" alt="CAD drawing of a brace-to-gusset connection" style="object-fit:contain;padding:8px"><figcaption>Steel connection design</figcaption></figure>
+    </div>
+  </div></section>
+
+  <section class="band" id="work"><div class="wrap">
+    <h2>Selected work</h2>
+    <div class="grid">
+      <a class="card c3" href="#qew"><div class="im"><img src="./qew-overpass-wide.jpg" alt="" style="object-position:50% 45%"></div><div class="bd"><h3>QEW highway and bridge expansion</h3><p>Project Coordinator on a Ministry of Transportation contract in Burlington: three bridges and over 2 km of roadway, built beside live traffic.</p><div class="chips"><span class="chip">Construction</span><span class="chip">OPSS</span><span class="chip">RFIs and submittals</span><span class="chip">Interview</span></div><span class="more">View the project →</span></div></a>
+      <a class="card c3" href="#steel"><div class="im" style="background:#fff"><img src="./steel-gusset-cad.png" alt="" style="object-fit:contain;padding:12px"></div><div class="bd"><h3>Two-storey steel office building</h3><p>CIV312 design of trusses, moment frames, braced frames and connections to NBC 2020 and CSA S16-24.</p><div class="chips"><span class="chip">Structural design</span><span class="chip">ETABS</span><span class="chip">AutoCAD</span></div><span class="more">View the project →</span></div></a>
+      <a class="card c2" href="#resume"><div class="im"><img src="./qew-storm-survey.jpg" alt="" style="object-position:50% 80%"></div><div class="bd"><h3>Résumé</h3><p>Experience, skills and technical projects, tailored to bridge and transportation structures.</p><span class="more">View résumé →</span></div></a>
+      <div class="card c4" style="background:var(--soft)"><div class="bd"><h3>Introduction to this portfolio</h3>
+        <div class="portfolio-text">
+          <p>This portfolio shows the two halves of structural engineering I have practised so far: designing a structure to code, and seeing structures built on an active highway. My goal is a career in bridge and transportation structures.</p>
+          <p>The QEW expansion project shows how I worked between the office, the field crews and the Contract Administrator on three bridges and over 2 km of roadway: reviewing submittals against OPSS, preparing RFIs, inspecting rebar and formwork and coordinating pours. The steel building project shows the design side: I designed the trusses, the moment and braced frames, and the brace-to-gusset connections of a two-storey office building to the National Building Code and CSA S16-24.</p>
+          <p>Together they make the theme of the portfolio. A good design has to be buildable, and good construction depends on understanding why the design is what it is. Further projects will be added through April 2027.</p>
+        </div></div></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ================= QEW ================= -->
+<div class="view" id="v-qew">
+  <section class="band ehead"><div class="wrap">
+    <div class="crumb"><a href="#home">Home</a> / Work experience</div>
+    <h1>QEW highway and bridge expansion</h1>
+    <p class="lead" style="margin-top:18px">Fifteen weeks as Project Coordinator for the contractor on a Ministry of Transportation contract in Burlington: three bridges and more than 2 km of new roadway, built while the QEW stayed open.</p>
+    <div class="cover"><img style="object-position:50% 28%" src="./qew-excavator-bridge.jpg" alt="Excavator between bridge abutments beneath the QEW, with traffic on the overpass"></div>
+    <div class="meta">
+      <div><b>Employer</b>Alliance Verdi Civil Inc.</div>
+      <div><b>Owner</b>Ministry of Transportation of Ontario</div>
+      <div><b>Dates</b>May 4 to Aug 12, 2026</div>
+      <div><b>Role</b>Project Coordinator</div>
+      <div><b>Standards</b>OPSS, OTM Book 7</div>
+    </div>
+  </div></section>
+
+  <section class="band" style="padding-top:0"><div class="wrap split wide">
+    <div>
+      <h2>Introduction</h2>
+      <div class="portfolio-text">
+        <p>This project page documents my 2026 co-op work term with Alliance Verdi Civil, where I returned for a third summer as a Project Coordinator on the QEW expansion in Burlington, a contract with three bridges and more than 2 km of roadway beside one of Ontario's busiest highways. It draws on my PEY work term report, a short interview the company filmed with me on site, and photos from the project.</p>
+        <p>I include it because it is the construction half of my portfolio's theme. My goal for the term was to understand how a bridge is built from start to finish, and the role let me follow the work from drawings and submittals in the office to inspections and pour coordination in the field. It shows that I can read contract drawings and specifications, check work against OPSS, and explain technical issues clearly to people with very different expertise.</p>
+        <p>This project page covers what I was responsible for, how information moved through me between the field, the office and the owner's representative, and what I learned about communication and teamwork.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>In the field</h3>
+      <ul class="list">
+        <li>Took survey shots and measurements for layout and checks.</li>
+        <li>Inspected rebar, formwork, concrete and structural components against contract drawings and specifications, documenting deficiencies and coordinating corrections.</li>
+        <li>Coordinated subcontractors, material deliveries and concrete pours with clear locations and times.</li>
+      </ul>
+      <h3 style="margin-top:22px">In the office</h3>
+      <ul class="list">
+        <li>Reviewed shop drawings and submittals, including concrete mix designs, test results, structural steel drawings and vibration monitoring procedures, for OPSS and contract compliance.</li>
+        <li>Prepared RFIs and submittals for the Contract Administrator.</li>
+        <li>Built quantity take-offs in Bluebeam and Excel, and tracked costs, profit margin, billing and forecasts.</li>
+        <li>Drew night-time traffic closure layouts in AutoCAD to OTM Book 7 and tracked the schedule in Microsoft Project.</li>
+      </ul>
+    </div>
+  </div></section>
+
+  <section class="band soft"><div class="wrap film">
+    <div class="phone"><video controls playsinline preload="metadata" poster="./qew-interview-poster.jpg" src="./qew-interview.mp4" aria-label="On-site interview with Joseph Cristiano"></video></div>
+    <div>
+      <h2>On-site interview</h2>
+      <p class="mut">Filmed by Alliance Verdi Civil on the QEW project, summer 2026. 1 minute 24 seconds.</p>
+      <p class="quote">Since school we mostly learn about drawings and design, so to actually see how the work gets built was very interesting.</p>
+      <p>In the interview I describe my role coordinating with material suppliers to make sure their drawings and materials met the specifications, and tracking materials to forecast billing and costs. I also talk about the mentorship on the project and how the season shaped where I want to go next.</p>
+      <details><summary>Read the transcript</summary>
+        <p>My name is Joseph Cristiano. I'm a summer co-op student working with AVC as a Junior Coordinator. This is my third year with Verdi, so each year I've been on a different project, but this year is definitely by far the biggest one I've been a part of, for sure. There's definitely a lot of coordination that is required to ensure we stay on schedule and don't fall behind.</p>
+        <p>My role here is mainly communicating with material suppliers to ensure that their drawings and their materials are up to specifications, and tracking materials to see how much we're going to bill at the end and how much cost we are incurring as well.</p>
+        <p>The thing I like most about this job is definitely the teamwork. We have a good group of guys working on this project, and there's been a lot of good mentorship happening. I've been learning a lot. In school we mostly learn about drawings and design, so to actually see how the work gets built is very fun to see.</p>
+        <p>I'm hoping to either get into work as a superintendent or to work as an engineer. I'm not too sure yet, I'm still figuring that out, but this definitely helps with seeing where I want to go in the future. I definitely like being in the field more, I would say.</p>
+      </details>
+    </div>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <div class="galbar"><h2 style="margin:0">On site</h2><div class="arrows"><button type="button" class="round" id="gprev" aria-label="Previous photo">&#8592;</button><button type="button" class="round" id="gnext" aria-label="Next photo">&#8594;</button></div></div>
+    <div class="gal" id="gal" tabindex="0" aria-label="Project photos"></div>
+    <p class="mut" style="font-size:13px;margin-top:6px">Photos: Alliance Verdi Civil Inc., QEW project, summer 2026.</p>
+  </div></section>
+
+  <section class="band soft"><div class="wrap">
+    <h2>The coordinator sits where information changes hands</h2>
+    <p class="lead">Most of the job was getting the right information to the right people, in the form each of them needed.</p>
+    <div class="flow" aria-label="Information flow between the field, the coordinator and the office">
+      <div class="node"><h3>Field</h3><p>Foremen, subcontractors, surveyors, concrete and material suppliers</p></div>
+      <div class="arr" aria-hidden="true">&#8644;</div>
+      <div class="node me"><h3>Project Coordinator</h3><p>Checks the drawings and specifications first, then asks one clear question</p></div>
+      <div class="arr" aria-hidden="true">&#8644;</div>
+      <div class="node"><h3>Office and owner</h3><p>Project managers, estimating, the Contract Administrator for MTO</p></div>
+    </div>
+    <div class="flowlbl">
+      <div><b>To the field</b>Delivery times and locations, pour schedules, corrections from inspections</div>
+      <div><b>From the field</b>Survey shots, quantities installed, conflicts with the drawings</div>
+      <div><b>To the Contract Administrator</b>RFIs, submittals, mix designs and test results</div>
+      <div><b>To the office</b>Costs, billing, forecasts and schedule updates</div>
+    </div>
+  </div></section>
+
+  <section class="band"><div class="wrap split">
+    <div>
+      <h2>Reflection: communication and teamwork</h2>
+      <p>At the start of the term I hesitated to ask questions of people with far more construction experience than me, because I wanted to be independent. I learned that a clear question asked early is better than an assumption that becomes a large problem later.</p>
+      <p>Written communication in the office, such as RFIs and submittals, taught me to organize information and include enough detail for someone else to act on it. Field communication was faster and more direct. By the end of the term I reviewed drawings, specifications and earlier correspondence before asking for help, so my questions were specific and I could contribute to the solution.</p>
+    </div>
+    <div class="panel soft" style="align-self:start">
+      <p class="quote" style="font-size:clamp(22px,2.2vw,28px)">Technical knowledge is important, but being able to clearly communicate that knowledge and work effectively with others is just as important.</p>
+      <p class="mut" style="margin:0">From my PEY co-op work term report, August 2026.</p>
+    </div>
+  </div></section>
+</div>
+
+<!-- ================= STEEL ================= -->
+<div class="view" id="v-steel">
+  <section class="band ehead"><div class="wrap">
+    <div class="crumb"><a href="#home">Home</a> / Third-year design project</div>
+    <h1>Two-storey steel office building</h1>
+    <p class="lead" style="margin-top:18px">Final design of the gravity frames, lateral systems, trusses and connections for a 30 m by 24 m office building in Québec City with an event wing and a rooftop patio.</p>
+    <div class="btns"><a class="btn" href="./civ312-steel-building-design-report.pdf" target="_blank" rel="noopener">View design report (PDF)</a></div>
+    <div class="meta">
+      <div><b>Course</b>CIV312 Steel and Timber Design</div>
+      <div><b>Date</b>Fall 2026</div>
+      <div><b>Team</b>Group 11, four students</div>
+      <div><b>Codes</b>NBC 2020, CSA S16-24</div>
+      <div><b>Tools</b>ETABS, AutoCAD, Excel</div>
+    </div>
+  </div></section>
+
+  <section class="band" style="padding-top:0"><div class="wrap">
+    <h2>All ten designed elements pass, the heaviest at 96% of capacity</h2>
+    <p class="mut">Select a row to find it on the level 2 framing plan. Utilization is factored load over factored resistance; 1.0 is the code limit. Elements marked <span class="mine" style="margin:0">Mine</span> are the ones I designed.</p>
+    <div class="split" style="margin-top:20px;align-items:start">
+      <div>
+        <div class="fig"><svg id="plansvg" role="img" aria-label="Level 2 framing plan with gridlines 1 to 5 and A to D"></svg></div>
+        <div class="legend"><span><i style="background:var(--accink)"></i>Braced frames, lines 1 and 5</span><span><i style="background:var(--steel)"></i>Moment frames, lines A and C</span><span><i style="background:#e0b100"></i>South wing trusses</span></div>
+      </div>
+      <div>
+        <div class="ghead"><span>Element and section</span><span>Utilization</span></div>
+        <div id="ub"></div>
+        <p class="mut" style="font-size:13px;margin:10px 10px 0">Values from the detailed hand checks in the final report. The base plate value is required over provided thickness.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="band soft"><div class="wrap split wide">
+    <div>
+      <h2>Introduction</h2>
+      <div class="portfolio-text">
+        <p>This project page presents the final design report for the CIV312 term project, completed by a group of four in fall 2026. Acting as structural consultants, we designed a two-storey steel office building in Québec City, including a one-storey event wing whose roof carries a patio and 60 kN of mechanical equipment. We analyzed the frames in ETABS and checked each member and connection by hand against the National Building Code of Canada 2020 and CSA S16-24.</p>
+        <p>My responsibility was the lateral system and the south wing roof. I designed the double-angle trusses for the patio and the mechanical equipment, the moment-resisting frame along line C, the concentrically braced frame along line 5, and the bolted brace-to-gusset connection. My teammates designed the gravity girder, the gravity columns, the shear tab and the base plate.</p>
+        <p>I include it because it is the design half of my portfolio's theme. It shows that I can trace wind and gravity loads to the foundation, justify each section with code clauses, and present calculations that a checking engineer can follow. The connection drawing shows how a design becomes something a fabricator and erector can build, the link to my construction experience.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>How the building carries load</h3>
+      <ul class="list">
+        <li><b>Gravity.</b> A one-way deck slab spans to joists at 2.0 m, which load W530×82 girders and then the columns.</li>
+        <li><b>South wing.</b> Double-angle trusses up to 1.2 m deep span 8 m and carry the patio and the equipment, with a node under each equipment load.</li>
+        <li><b>North–south wind.</b> Braced frames on lines 1 and 5, with W250×67 braces at the first storey.</li>
+        <li><b>East–west wind.</b> Moment frames on lines A and C, with W310×67 columns and W410×54 beams checked as beam-columns.</li>
+        <li><b>Loads.</b> NBC combinations 1 to 4: 3.48 kPa snow, 4.8 kPa patio live load, live load reduction above 20 m², and wind checked in both directions.</li>
+      </ul>
+      <figure style="margin:18px 0 0"><img loading="lazy" src="./steel-gravity.png" alt="Gravity frame elevation across gridlines D to A with member design table"><figcaption>Gravity frame elevation and member checks from the team report.</figcaption></figure>
+    </div>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <h2>My designs, from the report</h2>
+    <div class="figs">
+      <figure><div class="pic"><img src="./steel-gusset-cad.png" alt="AutoCAD drawing of the brace-to-gusset connection: elevation, section A-A and bolt detail"></div><figcaption>Brace-to-gusset connection, storey 1, line 5. Two 8 mm splice plates, eight M20 A325M bolts and 6 mm fillet welds. Block shear in the brace web governs at 548.5 kN against a 442.4 kN demand.</figcaption></figure>
+      <figure><div class="pic"><img src="./steel-cbf.png" alt="Braced frame along gridline 5 with member design table"></div><figcaption>Braced frame along gridline 5. Wind from north to south with 0.9D governs the first-storey braces.</figcaption></figure>
+      <figure><div class="pic"><img src="./steel-mrf.png" alt="Moment frame along gridline C with member design table"></div><figcaption>Moment frame along gridline C. Columns and beams both reach 0.95 under combined axial load and bending.</figcaption></figure>
+      <figure><div class="pic"><img src="./steel-truss.png" alt="ETABS model of the patio truss with double angle members"></div><figcaption>Patio truss from the ETABS model: 2L64×64×6.4 chords and 2L64×64×4.8 webs. Bottom-chord net-section fracture governs at 0.71.</figcaption></figure>
+    </div>
+  </div></section>
+
+  <section class="band" style="padding-top:0"><div class="wrap">
+    <h2>Connection checks</h2>
+    <div class="panel scroll" style="padding:6px 10px"><table>
+      <thead><tr><th>Connection</th><th>Designed by</th><th>Design force</th><th>Detail</th><th>Governing check</th><th style="text-align:right">U</th></tr></thead>
+      <tbody>
+        <tr><td><b>Brace to gusset, line 5</b></td><td>Me</td><td class="n">Tf 442.4 kN</td><td>2 PL 8×170×320, 8 M20 A325M, 8 mm gusset</td><td>Block shear, brace web</td><td class="n">0.81</td></tr>
+        <tr><td>Shear tab, girder line 2 A–B</td><td>Teammate</td><td class="n">Vf 229.7 kN</td><td>2 PL 9×150×230, 3 M20 A325M, 6 mm fillets</td><td>Eccentric bolt group</td><td class="n">0.75</td></tr>
+        <tr><td>Base plate, column B4</td><td>Teammate</td><td class="n">Cf 1130 kN</td><td>272 × 302 × 19 mm plate, 4 anchor rods</td><td>Plate bending, 16.1 mm required</td><td class="n">0.84</td></tr>
+      </tbody>
+    </table></div>
+  </div></section>
+</div>
+
+<!-- ================= RESUME ================= -->
+<div class="view" id="v-resume">
+  <section class="band ehead"><div class="wrap">
+    <div class="crumb"><a href="#home">Home</a> / Résumé</div>
+    <h1>Résumé</h1>
+    <p class="lead" style="margin-top:18px">Bridge, highway and structural experience from three construction seasons and three years of civil engineering study.</p>
+    <div class="btns"><a class="btn" href="./joseph-cristiano-resume.pdf" target="_blank" rel="noopener">View résumé (PDF)</a></div>
+  </div></section>
+  <section class="band" style="padding-top:0"><div class="wrap cv">
+    <aside class="side">
+      <div class="panel"><h3>Contact</h3><p>Toronto, Ontario</p><p>joseph.cristiano@mail.utoronto.ca</p><p><a href="https://www.linkedin.com/in/joseph-cristiano">linkedin.com/in/joseph-cristiano</a></p></div>
+      <div class="panel"><h3>Education</h3><p><b>BASc, Civil Engineering</b></p><p>University of Toronto</p><p class="mut">Sep 2024 to Apr 2029 (expected)</p><p class="mut" style="margin-top:8px">Steel and Timber Design, Structural Analysis, Reinforced Concrete, Geotechnical Engineering, Solid Mechanics</p></div>
+      <div class="panel"><h3>Technical skills</h3><div class="chips"><span class="chip">AutoCAD</span><span class="chip">Revit</span><span class="chip">ETABS</span><span class="chip">SAP2000</span><span class="chip">Bluebeam Revu</span><span class="chip">Microsoft Project</span><span class="chip">Excel</span></div>
+        <h3 style="margin-top:14px">Professional skills</h3><div class="chips"><span class="chip">Project coordination</span><span class="chip">Technical communication</span><span class="chip">Stakeholder collaboration</span><span class="chip">Schedule management</span></div></div>
+    </aside>
+    <div class="panel">
+      <h2>Experience</h2>
+      <article class="job"><header><h3>Project Coordinator</h3><span class="when">Summers 2024, 2025, 2026</span></header>
+        <div class="org">Alliance Verdi Civil Inc., Toronto</div>
+        <ul>
+          <li>Analyzed structural and shop drawings for MTO bridge and highway projects, cross-checking details against contract documents and OPSS to catch design, fabrication and constructability issues before installation.</li>
+          <li>Prepared quantity take-offs and cost estimates in Bluebeam Revu and Excel from contract drawings, specifications and tender documents to support procurement and budgeting.</li>
+          <li>Tracked schedules in Microsoft Project, monitoring critical activities, structural work sequencing and milestones for bridge construction.</li>
+          <li>Coordinated RFIs, technical submissions and design clarifications with consultants, suppliers, subcontractors and the Contract Administrator.</li>
+          <li>Inspected concrete, reinforcing steel, formwork and structural components against drawings and specifications, coordinating corrective work where required.</li>
+        </ul></article>
+      <article class="job"><header><h3>Bridge Project Management and Design Specialist</h3><span class="when">Sep 2025 to May 2026</span></header>
+        <div class="org">Engineers in Action, UofT Chapter</div>
+        <ul>
+          <li>Worked with professional engineers and an international student team on the design and delivery of a pedestrian bridge.</li>
+          <li>Performed structural analysis and developed bridge drawings in AutoCAD, reviewing member layouts, load paths and constructability.</li>
+          <li>Evaluated site conditions, material availability and construction constraints to develop practical design alternatives.</li>
+        </ul></article>
+      <article class="job"><header><h3>Vice President, Professional Development</h3><span class="when">Sep 2025 to present</span></header>
+        <div class="org">Canadian Society of Civil Engineers, UofT Student Chapter</div>
+        <ul>
+          <li>Plan technical workshops and professional development events with engineering firms and practising engineers.</li>
+          <li>Lead a mentorship program connecting 20+ students with civil engineering professionals.</li>
+          <li>Introduced targeted programming to close gaps in students' technical and career development, refined with participant and industry feedback.</li>
+        </ul></article>
+      <h2 style="margin-top:30px">Technical projects</h2>
+      <article class="job"><header><h3>Steel office building design, CIV312</h3><span class="when">Fall 2026</span></header>
+        <ul><li>Designed the trusses, moment and braced frames and brace-to-gusset connection of a two-storey steel building to NBC 2020 and CSA S16-24 using ETABS and AutoCAD. <a href="#steel">See the project</a>.</li></ul></article>
+      <article class="job"><header><h3>BIM quantity take-off and cost estimation</h3><span class="when">Nov 2025</span></header>
+        <ul><li>Prepared quantity take-offs from a Revit model and construction cost estimates with RSMeans and Excel, identifying key cost drivers to support value engineering.</li></ul></article>
+      <article class="job"><header><h3>Highway curve surveying and geometric design</h3><span class="when">Survey Camp</span></header>
+        <ul><li>Surveyed a horizontal highway curve with a total station and prisms, calculated layout coordinates, and produced plan and elevation drawings of the alignment.</li></ul></article>
+    </div>
+  </div></section>
+</div>
+
+<section class="band" style="padding-bottom:0"><div class="wrap cta">
+  <div><h2>Let's talk about bridges and structures.</h2><p style="margin:0;color:color-mix(in srgb,var(--bg) 70%,transparent)">joseph.cristiano@mail.utoronto.ca</p></div>
+  <div class="btns" style="margin:0"><a class="btn" href="https://www.linkedin.com/in/joseph-cristiano">Connect on LinkedIn</a><a class="btn ghost" href="#resume">Résumé</a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>© 2026 Joseph Cristiano, Civil Engineering, University of Toronto</p>
+</div></footer>
+
+<script>
+{
+const photos=[
+ ["qew-bridge-excavation","Excavating under an existing QEW overpass while traffic continues above"],
+ ["qew-excavator-bridge","Earthworks between the abutments, with shoring along the excavation"],
+ ["qew-excavation-closeup","Two excavators working the cut beneath the bridge"],
+ ["qew-overpass-wide","The work zone seen from the highway, separated from live lanes by barrier"],
+ ["qew-storm-survey","Storm sewer and maintenance holes in the median, with GPS layout"],
+ ["qew-storm-sewer","Storm sewer installation and precast structures along the new roadway"],
+ ["qew-pier-grading","Grading around a ramp pier in the median"]];
+const gal=document.getElementById('gal');
+gal.innerHTML=photos.map(p=>`<figure><img loading="lazy" src="./${p[0]}.jpg" alt="${p[1]}"><figcaption>${p[1]}</figcaption></figure>`).join('');
+const step=d=>{const f=gal.querySelector('figure');gal.scrollBy({left:d*(f.offsetWidth+14),behavior:'smooth'})};
+document.getElementById('gprev').onclick=()=>step(-1);
+document.getElementById('gnext').onclick=()=>step(1);
+gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){step(1);e.preventDefault()}if(e.key==='ArrowLeft'){step(-1);e.preventDefault()}});
+
+const els=[
+ {id:'pt',n:'Patio truss, line 2 C–D',s:'2L64 chords and webs',u:.71,m:1,at:{l:[2,'C',2,'D']}},
+ {id:'et',n:'Equipment truss, bay 4–5',s:'2L64 chords and webs',u:.69,m:1,at:{l:[4.5,'C',4.5,'D']}},
+ {id:'br',n:'Brace 5/B–C, storey 1',s:'W250×67, braced frame',u:.75,m:1,at:{l:[5,'B',5,'C']}},
+ {id:'bm',n:'Beam C/4–5, level 2',s:'W410×54, moment frame',u:.84,m:1,at:{l:[4,'C',5,'C']}},
+ {id:'c4',n:'Column C4, storey 1',s:'W310×67, moment frame',u:.96,m:1,at:{p:[4,'C']}},
+ {id:'c3',n:'Brace gusset, line 5',s:'8 M20 bolts',u:.81,m:1,at:{p:[5,'C']}},
+ {id:'g',n:'Roof girder, line 2 A–B',s:'W530×82',u:.92,at:{l:[2,'A',2,'B']}},
+ {id:'b2',n:'Column B2, storey 1',s:'W200×52',u:.89,at:{p:[2,'B']}},
+ {id:'c1',n:'Shear tab connection',s:'Girder line 2',u:.75,at:{p:[2,'A']}},
+ {id:'c2',n:'Base plate, B4',s:'19 mm plate',u:.84,at:{p:[4,'B']}}];
+let sel='c4';
+const ub=document.getElementById('ub');
+ub.innerHTML=els.map(e=>`<div class="urow${e.m?' m':''}" data-id="${e.id}" tabindex="0" role="button" aria-label="${e.n}, utilization ${e.u.toFixed(2)}"><div class="lb">${e.n}${e.m?'<span class="mine">Mine</span>':''}<small>${e.s}</small></div><div class="track"><i style="width:${e.u*100}%"></i></div><div class="v">${e.u.toFixed(2)}</div></div>`).join('');
+const s=document.getElementById('plansvg');
+const rows={A:0,B:1,C:2,D:3};
+function draw(){
+ const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ const m={l:52,r:28,t:56,b:46};
+ const k=Math.min((W-m.l-m.r)/30,(H-m.t-m.b)/24);
+ const ox=m.l+((W-m.l-m.r)-30*k)/2,oy=m.t+((H-m.t-m.b)-24*k)/2;
+ const X=c=>ox+(c-1)*7.5*k,Y=r=>oy+rows[r]*8*k;
+ let o=`<rect x="${X(1)}" y="${Y('C')}" width="${30*k}" height="${8*k}" fill="#ffcc33" opacity=".18"/>`;
+ o+=`<text x="${X(2.5)}" y="${Y('C')+4*k+5}" text-anchor="middle" style="fill:var(--mut)">Patio</text><text x="${X(4.5)}" y="${Y('C')+4*k+5}" text-anchor="middle" style="fill:var(--mut)">Equipment</text>`;
+ for(let c=1;c<=5;c++)o+=`<line x1="${X(c)}" y1="${Y('A')-16}" x2="${X(c)}" y2="${Y('D')+8}" stroke="var(--line)" stroke-dasharray="4 4"/><circle cx="${X(c)}" cy="${Y('A')-30}" r="13" fill="var(--soft)"/><text x="${X(c)}" y="${Y('A')-25}" text-anchor="middle" style="stroke:none;font-weight:600">${c}</text>`;
+ for(const r of 'ABCD')o+=`<line x1="${X(1)-16}" y1="${Y(r)}" x2="${X(5)+8}" y2="${Y(r)}" stroke="var(--line)" stroke-dasharray="4 4"/><circle cx="${X(1)-32}" cy="${Y(r)}" r="13" fill="var(--soft)"/><text x="${X(1)-32}" y="${Y(r)+5}" text-anchor="middle" style="stroke:none;font-weight:600">${r}</text>`;
+ for(let c=1.5;c<=5;c+=.5)o+=`<line x1="${X(c)}" y1="${Y('C')}" x2="${X(c)}" y2="${Y('D')}" stroke="#e0b100" stroke-width="2.5"/>`;
+ for(const r of['A','C'])o+=`<line x1="${X(1)}" y1="${Y(r)}" x2="${X(5)}" y2="${Y(r)}" stroke="var(--steel)" stroke-width="5" stroke-linecap="round"/>`;
+ for(const c of[1,5])o+=`<line x1="${X(c)}" y1="${Y('A')}" x2="${X(c)}" y2="${Y('D')}" stroke="var(--accink)" stroke-width="5" stroke-linecap="round"/>`;
+ for(let c=1;c<=5;c++)for(const r of 'ABCD')o+=`<rect x="${X(c)-4}" y="${Y(r)-4}" width="8" height="8" rx="1.5" fill="var(--ink)"/>`;
+ const e=els.find(x=>x.id===sel);
+ if(e){const a=e.at;let cx,cy;
+  if(a.l){o+=`<line x1="${X(a.l[0])}" y1="${Y(a.l[1])}" x2="${X(a.l[2])}" y2="${Y(a.l[3])}" stroke="var(--ink)" stroke-width="10" stroke-linecap="round" opacity=".9"/>`;cx=(X(a.l[0])+X(a.l[2]))/2;cy=(Y(a.l[1])+Y(a.l[3]))/2}
+  else{cx=X(a.p[0]);cy=Y(a.p[1]);o+=`<circle cx="${cx}" cy="${cy}" r="14" fill="none" stroke="var(--ink)" stroke-width="4"/>`}
+  const right=cx<W/2;
+  o+=`<text x="${cx+(right?20:-20)}" y="${cy-16}" text-anchor="${right?'start':'end'}" style="font-weight:600">${e.n.split(',')[0]}  U = ${e.u.toFixed(2)}</text>`}
+ o+=`<text x="${X(1)}" y="${Y('D')+32}" style="fill:var(--mut)">North is up. 4 bays at 7.5 m by 3 bays at 8.0 m</text>`;
+ s.innerHTML=o;
+}
+const pick=id=>{sel=id;ub.querySelectorAll('.urow').forEach(r=>r.classList.toggle('sel',r.dataset.id===id));draw()};
+ub.addEventListener('click',e=>{const r=e.target.closest('.urow');if(r)pick(r.dataset.id)});
+ub.addEventListener('keydown',e=>{const r=e.target.closest('.urow');if(r&&(e.key==='Enter'||e.key===' ')){pick(r.dataset.id);e.preventDefault()}});
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+const views=['home','qew','steel','resume'];
+function show(v){
+ views.forEach(x=>document.getElementById('v-'+x).classList.toggle('on',x===v));
+ document.querySelectorAll('.pill nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(v!=='qew')document.querySelectorAll('video').forEach(x=>x.pause());
+ if(v==='steel')draw();
+}
+function route(){
+ const h=location.hash.slice(1);
+ if(h==='work'){show('home');document.getElementById('work').scrollIntoView();return}
+ show(views.includes(h)?h:'home');window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);route();pick(sel);
+}
+</script>
+</body>
+</html>
